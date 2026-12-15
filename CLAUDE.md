@@ -56,3 +56,14 @@ Keep pages short: about half of what feels necessary. No rounded card grids, pas
 ## How to work
 
 One page per session. Follow `docs/page-checklist.md` step by step and tick off each step. Keep `research/<page>.md` up to date with every source and what was read. At the end of the session, update `docs/roadmap.md`.
+
+## Saving usage
+
+- One task per session. When a page or task is done, remind the user to type `/clear` before the next one.
+- Always show a short plan first and wait for the user's "ok" before doing big work.
+- Research: at most 2–3 reviews per page, plus at most 3 example studies. Do not read more unless asked.
+- Read only the parts of files needed, not whole files when a section is enough.
+- For routine work (layout fixes, building, commits, small text edits), tell the user to switch to a lighter model with `/model`.
+- Use Codex (`scripts/codex_check.sh`) for checks: it does not use the user's Claude limit.
+- At the start of each session and after each finished page, remind the user to check `/usage`.
+- If a task is getting much bigger than planned, stop and ask the user before continuing.
