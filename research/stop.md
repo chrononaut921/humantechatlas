@@ -26,4 +26,5 @@
 4. Plate 1 v2: infinite scroll → "use not tested"; recommendations → indirect; streaks → partial; the review's names used.
 
 ## To do before leaving draft
-- Read in full: Schaffner 2026, Simsir-Gokalp 2024, Lu 2025, Guess 2023, the Media Psychology RCT.
+- Read in full: Schaffner 2026, Simsir-Gokalp 2024, Lu 2025, the Media Psychology RCT.
+- Guess 2023: read in full since (while researching the `algorithms` page); mark updated here and in stop.html.

@@ -8,8 +8,10 @@
 Pages (route → status):
 - [x] `scrolling`: What does scrolling do to your attention? (draft v0.2, Plate 2)
 - [x] `stop`: Why is it so hard to stop scrolling? (draft v0.2, Plate 1)
-  - [ ] Read in full: the Schaffner 2026 review, Simsir-Gokalp 2024, Lu 2025, Guess 2023
-- [ ] What do the algorithms choose for you?
+  - [ ] Read in full: the Schaffner 2026 review, Simsir-Gokalp 2024, Lu 2025
+  - [x] Guess 2023 — now read in full (for the `algorithms` page); update stop.html's source mark too
+- [x] `algorithms`: What do the algorithms choose for you? (draft v0.1, Plate 2)
+  - [ ] Read in full: Gauthier et al. 2026 (Nature, X feed-switching), Piccardi et al. 2025 (Science, reranking hostility) — both currently secondary-reporting-only
 - [ ] Does what you watch matter more than how long?
 - [ ] Is it harder to stop when you are tired?
 - [ ] What happens in the brain?
