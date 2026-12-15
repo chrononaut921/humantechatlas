@@ -1,0 +1,93 @@
+<!-- ============ HOME ============ -->
+<section class="view" id="v-home">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;padding:28px 0 16px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(44px,7vw,84px);line-height:.92;letter-spacing:-.045em;margin-bottom:16px}
+.lede{color:var(--mut);max-width:34em;margin:0 0 18px}
+.today{align-self:start;background:var(--inv);color:var(--invt);border-radius:22px;padding:20px 22px}
+.today .meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600;margin-bottom:10px}
+.today .q{font-size:clamp(26px,3.4vw,38px);line-height:1.08;margin:0 0 16px}
+.today .rev{background:var(--invt);color:var(--inv);border:0;border-radius:22px;padding:10px 18px;font-weight:600;min-height:44px}
+.today .ans{margin-top:16px;border-top:1px solid color-mix(in srgb,var(--invt) 30%,transparent);padding-top:14px}
+.today .ans p{margin:0 0 10px;max-width:38em}
+.today .ans a{font-weight:600}
+.terr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.terr{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.tile{border:0;border-radius:20px;padding:16px;min-height:200px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+@media(max-width:860px){.tile{min-height:150px;padding:14px}}
+.tile .n{font-family:SG;font-weight:700;font-size:clamp(22px,2.6vw,32px);line-height:.95;letter-spacing:-.02em}
+.tile .q{font-size:16px;line-height:1.2}
+.tile[aria-expanded=true]{outline:3px solid var(--ink);outline-offset:3px}
+.panel{grid-column:1/-1;border-radius:20px;padding:18px 20px;background:var(--card);border:1.5px solid var(--ink)}
+.panel h3{font-size:22px;margin-bottom:8px}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.panel li .q{font-size:19px;line-height:1.2}
+.panel .soon{font-size:13px;color:var(--mut);flex:none;max-width:6.5em;text-align:right;line-height:1.3}
+.sec{padding:36px 0 8px}.sec>h2{font-size:clamp(26px,3vw,36px);margin-bottom:6px}.sub{color:var(--mut);margin:0 0 16px}
+.helpbox{display:block;background:var(--t6);color:#F2EDE3;border-radius:22px;padding:22px;text-decoration:none}
+.helpbox h2{font-size:clamp(26px,3vw,36px);margin-bottom:6px}
+.inv{list-style:none;margin:0;padding:0;columns:2 320px;column-gap:28px}
+.inv li{break-inside:avoid;padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.inv .q{font-size:19px;line-height:1.2}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:700px){.ways{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.meet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.meet{grid-template-columns:minmax(0,1fr)}}
+.meet>div{border-radius:20px;padding:18px;border:1.5px solid var(--ink)}
+.meet .stripe{background:linear-gradient(90deg,var(--t1) 0 50%,var(--t2) 50% 100%);height:10px;border-radius:5px;margin-bottom:12px}
+.meet .robot{border-style:dashed}
+.meet ul{margin:8px 0 0;padding-left:18px}.meet li{margin:4px 0}
+</style>
+<div class="wrap">
+<div class="hero">
+<div>
+<h1>How is technology changing us?</h1>
+<p class="lede">An atlas of what research shows, and what it doesn't, about how social media, messaging and AI change the way we think, feel, relate and see the world.</p>
+</div>
+<article class="today" aria-labelledby="today-q">
+<div class="meta"><span>Today's question · <a href="#scroll" style="color:inherit">Scrolling</a></span></div>
+<p class="q" id="today-q">What does scrolling do to your attention?</p>
+<p class="hook"><span class="hn">80%</span><span class="ha">→</span><span class="hn">49%</span></p><p class="hk">After 10 minutes of TikTok, people in a lab study caught far fewer of the moments they had planned to remember. Resting, Twitter and YouTube groups showed no such drop.</p><button class="rev" id="revBtn" aria-expanded="false" aria-controls="revAns">Does it last?</button>
+<div class="ans" id="revAns" hidden>
+<p>Nobody knows yet. That study had 15 people per group and measured one task, minutes later. Heavy, compulsive use goes together with attention problems in surveys, but whether scrolling causes lasting change has not been shown.</p>
+<p><span class="tag" style="color:var(--t1)">Short-term dips: emerging</span> <span class="tag">Long-term change: not established</span></p>
+<a href="#scrolling">Read the full answer →</a>
+</div>
+</article>
+</div>
+
+<h2 style="font-size:20px;margin:22px 0 12px">Explore the territory</h2>
+<div class="terr" id="terr"></div>
+
+<div class="sec">
+<h2>Where AI and social media meet</h2>
+<p class="sub">Topics that exist only because the two technologies are merging, and questions for what comes next.</p>
+<div class="meet">
+<div><div class="stripe"></div><h3 style="font-size:22px">Where they meet</h3><ul><li class="q">Can you still tell what's real in your feed?</li><li class="q">What happens when influencers aren't people?</li><li class="q">What changes when a chatbot sits in your friends list?</li></ul></div>
+<div class="robot"><h3 style="font-size:22px">On the horizon: robots</h3><p class="sub" style="margin:6px 0 0">Social robots have been studied for years in care homes, classrooms and therapy. Humanoid robots at home are mostly still ahead.</p><ul><li class="q">What do care robots change for people living alone?</li><li class="q">Why do we feel empathy for machines?</li></ul></div>
+</div>
+</div>
+
+<div class="sec">
+<a class="helpbox" href="#help"><h2>What can I do?</h2><p style="margin:0;color:#D9D1C2">Practical steps for yourself, your family and your school, each marked by how well it is supported.</p></a>
+</div>
+
+<div class="sec">
+<h2>Questions we're investigating</h2>
+<p class="sub">Not published yet. Each one appears once its evidence has been checked.</p>
+<ul class="inv" id="inv"></ul>
+</div>
+
+<div class="sec">
+<h2>Other ways in</h2>
+<div class="ways">
+<div><p class="sub" style="margin-bottom:8px;font-weight:600;color:var(--ink)">By technology</p><div class="chips"><a class="pill" href="#questions">Social media</a><a class="pill" href="#questions">AI chatbots</a><a class="pill" href="#questions">Messaging</a><a class="pill" href="#questions">Where they meet</a></div></div>
+<div><p class="sub" style="margin-bottom:8px;font-weight:600;color:var(--ink)">By everyday moment</p><div class="chips"><a class="pill" href="#questions">On the train</a><a class="pill" href="#questions">At dinner</a><a class="pill" href="#questions">In bed</a><a class="pill" href="#questions">In class</a><a class="pill" href="#questions">In the group chat</a></div></div>
+</div>
+<p style="margin:20px 0 0"><a class="pill" href="#s15" style="background:var(--inv);color:var(--invt);border-color:var(--inv)">Do the studies disagree? →</a></p>
+</div>
+</div>
+</section>

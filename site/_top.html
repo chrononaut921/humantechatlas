@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human Technology Atlas</title>
+<meta name="claude:search" content="A prototype of a free public atlas about how social media, AI chatbots and messaging change the way people think, feel, relate and see the world. Visitors browse six colour-coded territories of questions and read one fully researched page on scrolling and attention, with evidence labels that separate cause from correlation. Bold colour blocks, large grotesque headings and italic serif questions, like an editorial science explainer.">
+<style>
+@font-face{font-family:SG;src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:SG;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:NR;src:url(fonts/newsreader-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:NR;src:url(fonts/newsreader-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:IN;src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:IN;src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#F6F1E7,#151412);--ink:light-dark(#1A1916,#F2EDE3);--mut:light-dark(#5C574D,#B3AB9E);--line:light-dark(#D9D1C2,#3A362F);--card:light-dark(#FFFDF8,#1F1D1A);--inv:light-dark(#1A1916,#F2EDE3);--invt:light-dark(#F6F1E7,#151412);--t1:#FF5B3A;--t2:#2F5BEA;--t3:#FFCB45;--t4:#1F8A62;--t5:#B78CF2;--t6:light-dark(#1A1916,#2B2925)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 IN,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:SG,system-ui,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0}
+a{color:inherit}.q{font-family:NR,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--t2);outline-offset:2px}
+.pill{display:inline-flex;align-items:center;min-height:36px;padding:4px 14px;border-radius:20px;border:1.5px solid var(--ink);text-decoration:none;font-size:14px;font-weight:600;background:none}
+.tag{display:inline-block;padding:3px 10px;border-radius:12px;font-size:13px;font-weight:600;border:1.5px solid currentColor}
+.view[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{font-family:SG;font-weight:700;font-size:17px;text-decoration:none}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:700px){.nav .hide-s{display:none}.brand{font-size:15px;white-space:nowrap}.nav .pill{font-size:13px;padding:4px 10px}}
+.show-s{display:none}@media(max-width:700px){.show-s{display:inline}}
+.draft{background:var(--t3);color:#1A1916;font-size:13px;text-align:center;padding:6px 12px}
+</style>
+<div class="draft">Prototype · findings are drafts and not yet expert-reviewed · no tracking, no cookies</div>
+<header class="top"><div class="wrap">
+<a class="brand" href="#home">Human Technology Atlas</a>
+<nav class="nav" aria-label="Main"><a class="pill hide-s" href="#questions">All questions</a><a class="pill hide-s" href="#help">What can I do?</a><a class="pill" href="#evidence"><span class="hide-s">How we judge evidence</span><span class="show-s">Evidence</span></a></nav>
+</div></header>
+
+<main>

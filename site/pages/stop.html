@@ -1,0 +1,140 @@
+<!-- ============ STOP PAGE ============ -->
+<section class="view" id="v-stop" hidden>
+<style>
+.cards.two{grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.plate{margin:22px -6px 18px;border:1.5px solid var(--ink);outline:1px solid var(--ink);outline-offset:4px;background:var(--bg);padding:14px 12px 12px}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ink);padding:0 4px 10px;font-family:SG;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.ph span:first-child{white-space:nowrap}.ph span:last-child{font-family:NR;font-style:italic;text-transform:none;letter-spacing:0;font-size:16px;text-align:right}
+.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+@media(min-width:760px){.pg{grid-template-columns:repeat(4,minmax(0,1fr))}.plate{margin:26px 0 18px}}
+.sp{margin:0;padding:14px 8px 12px;position:relative;border-bottom:1px solid var(--line);text-align:center}
+.sp .no{position:absolute;left:8px;top:10px;font-family:NR;font-style:italic;font-size:13px;color:var(--mut)}
+.sp svg{width:72%;max-width:120px;height:auto;display:block;margin:8px auto 6px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sp.u svg{stroke:var(--mut);opacity:.55;stroke-dasharray:3 3.5}
+.sp.x svg{stroke:var(--ink)}
+.sp figcaption b{display:block;font-family:NR;font-style:italic;font-weight:400;font-size:17px;line-height:1.2}
+.sp figcaption span{display:block;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;margin-top:4px;color:var(--mut)}
+.sp.t figcaption span{color:var(--ink);font-weight:600}
+.sp.x figcaption span{color:var(--ink)}
+.sp.key{display:flex;align-items:center;text-align:left}
+.sp.key figcaption b{font-size:15px;margin-bottom:6px}
+.sp.key span{display:flex!important;align-items:center;gap:8px;text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important}
+
+.pf{padding:10px 4px 0;font-size:12.5px;color:var(--mut);font-style:italic;font-family:NR}
+.ledger{list-style:none;margin:6px 0 4px;padding:0;border-top:1.5px solid var(--ink)}
+.ledger li{display:grid;grid-template-columns:118px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ledger .mk{align-self:start;margin-top:4px}
+.ledger b{font-family:SG;font-size:18px;line-height:1.25;display:block}
+.ledger small{display:block;font-size:14.5px;color:var(--mut);margin-top:3px}
+
+.pg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pg3 .sp{display:flex;flex-direction:column}.pg3 .sp svg{width:64%}.pg3 .gauge{margin-top:auto}
+.gauge{height:8px;margin:12px 10px 4px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.gauge div{height:100%;background:var(--ink)}
+.gv{font-size:13px!important;margin:4px 0 0!important;font-weight:600;line-height:1.3!important}
+@media(max-width:480px){.pg3 .sp figcaption b{font-size:15px}.pg3 .sp figcaption span{font-size:10.5px}}
+.trylist{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink);display:block}
+.trylist li{border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;padding:14px 0!important;display:grid;grid-template-columns:118px 1fr;column-gap:16px}
+.trylist li .mk{grid-row:span 2;margin-top:4px;align-self:start}
+.trylist strong{margin:0 0 2px!important;line-height:1.25}
+
+.sp.sn svg,.sp.sm svg,.sp.st svg{stroke:var(--ink);opacity:1;stroke-dasharray:none}
+.sp figcaption .mk{display:flex!important;gap:7px;justify-content:center;margin-top:6px;text-transform:none;letter-spacing:0;font-size:12px}
+.sp figcaption em{display:block;font-style:normal;font-size:11.5px;color:var(--mut);margin-top:2px;line-height:1.3}
+.sp.key .mk{justify-content:flex-start}
+.dw{width:100%;height:auto;display:block;margin:10px 0 0}
+.dw .ra{font:700 17px SG;fill:var(--ink)}.dw .rb{font:13px IN;fill:var(--mut)}
+.dw .ci{stroke:var(--ink);stroke-width:2.2}.dw .dt{fill:var(--ink)}
+.dw .vl{font:600 14px IN;fill:var(--ink)}
+.dw .gr{stroke:var(--line);stroke-width:1}.dw .z{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 4}
+.dw .tk{font:12px IN;fill:var(--mut);text-anchor:middle}.dw .tk2{font:italic 13px NR;fill:var(--mut);text-anchor:middle}.dw .an{font:italic 13px NR;fill:var(--mut)}
+@media(max-width:560px){.dw .ra{font-size:22px}.dw .rb{font-size:17px}.dw .vl,.dw .tk,.dw .tk2,.dw .an{font-size:17px}}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px}
+.chips2 span{border-radius:16px;padding:7px 12px;font-size:14px;border:1.5px dashed var(--mut);color:var(--mut)}
+.chips2 span.mx{border:1.5px solid var(--ink);color:var(--ink);background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 18%,transparent) 50%,transparent 50%)}
+.chips2 span.on{border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
+</style>
+<div class="band" style="background:var(--t6);color:#F2EDE3"><div class="wrap">
+<a href="#home">← Atlas</a> · <a href="#scroll">Scrolling</a>
+<h1>Why is it so hard to stop scrolling?</h1>
+</div></div>
+<div class="wrap"><div class="story">
+
+<p class="scene">You meant to watch one video. The next one had already started.</p>
+
+<div class="st" id="b30">
+<p class="kick">The short answer</p>
+<ul class="ledger">
+<li><span class="mk t"><i></i>Tested</span><div><b>Autoplay and ranked feeds keep people on longer</b><small>Switching them off reduced time spent in experiments.</small></div></li>
+<li><span class="mk t"><i></i>Tested once</span><div><b>A firm limit set in advance cuts use</b><small>One large experiment; many people use more than they would like.</small></div></li>
+<li><span class="mk l"><i></i>A link</span><div><b>Lower self-control goes with problem use</b><small>Across 57 groups of people. Which causes which is unknown.</small></div></li>
+<li><span class="mk n"><i></i>Not shown</span><div><b>Endless scrolling on its own keeps you hooked</b><small>Widely assumed. In one small study, a "load more" button instead made no clear difference.</small></div></li>
+</ul>
+<div class="legend"><span class="mk t"><i></i>Tested in experiments</span><span class="mk l"><i></i>Linked in surveys</span><span class="mk n"><i></i>Not shown</span></div>
+</div>
+
+<div class="st" id="b3">
+<p class="kick">The surprise</p>
+<p class="say">Of the design tricks people blame, only a few have been tested, and the most blamed one changed little.</p>
+<p>Researchers reviewing 43 papers named eleven design patterns that capture attention. For most of them, the effects were reasoned from psychology or described by users, not measured. Plate 1 shows what experiments have found since.</p>
+<div class="plate" role="figure" aria-label="Plate 1: eleven attention-capturing design patterns and what experiments show about whether they keep people using. Tested and increased use: neverending autoplay. Partial evidence: guilty-pleasure recommendations (indirect), playing by appointment (streaks, outside social media), recapture notifications (no clear effect). No experiment on use found: infinite scroll (no clear effect on sense of control), casino pull-to-refresh, disguised ads and recommendations, grinding, roach motel, time fog, fake social notifications.">
+<div class="ph"><span>Plate 1</span><span>Eleven patterns, and whether experiments show they keep us using</span></div>
+<div class="pg"><figure class="sp sn"><span class="no">I</span><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="28" y="6" width="44" height="18" rx="2"/><rect x="28" y="28" width="44" height="18" rx="2"/><rect x="28" y="50" width="44" height="18" rx="2"/><rect x="28" y="72" width="44" height="18" rx="2"/><path d="M84 30v50m-5-6l5 6 5-6"/></svg><figcaption><b>Infinite scroll</b><span class="mk n"><i></i>Use not tested</span><em>No clear effect on sense of control (20 people)</em></figcaption></figure><figure class="sp sn"><span class="no">II</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M38 26a12 12 0 1 0 12-12"/><path d="M50 8l0 6 6 0"/><rect x="24" y="44" width="52" height="44" rx="3"/><path d="M32 56h36M32 66h28M32 76h32"/></svg><figcaption><b>Casino pull-to-refresh</b><span class="mk n"><i></i>No experiment found</span></figcaption></figure><figure class="sp st"><span class="no">III</span><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="34" width="26" height="30" rx="2"/><path d="M16 42l9 7-9 7z"/><path d="M34 49h6m-3-3l3 3-3 3"/><rect x="42" y="34" width="26" height="30" rx="2"/><path d="M52 42l9 7-9 7z"/><path d="M70 49h6m-3-3l3 3-3 3"/><rect x="78" y="34" width="26" height="30" rx="2"/><path d="M88 42l9 7-9 7z"/></svg><figcaption><b>Neverending autoplay</b><span class="mk t"><i></i>Tested · more use</span><em>Netflix viewing time</em></figcaption></figure><figure class="sp sm"><span class="no">IV</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 22h60M20 36h48M20 50h38M20 64h26M20 78h14"/><path d="M86 18l2 4 4 .5-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.5z"/></svg><figcaption><b>Guilty-pleasure recommendations</b><span class="mk l"><i></i>Indirect · more use</span><em>Ranked vs newest-first feeds</em></figcaption></figure><figure class="sp sn"><span class="no">V</span><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="22" width="38" height="56" rx="3"/><path d="M14 30h26v20H14zM14 58h22M14 66h16"/><rect x="54" y="22" width="38" height="56" rx="3"/><path d="M60 30h26v20H60zM60 58h22M60 66h16"/><circle cx="88" cy="74" r="1.6"/></svg><figcaption><b>Disguised ads and recommendations</b><span class="mk n"><i></i>No experiment found</span><em>On time spent</em></figcaption></figure><figure class="sp sm"><span class="no">VI</span><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="30" y="16" width="40" height="70" rx="6"/><path d="M44 80h12"/><circle cx="70" cy="18" r="8"/><path d="M80 8l4-4M84 18h6M80 28l4 4"/></svg><figcaption><b>Recapture notifications</b><span class="mk l"><i></i>Tested · no clear effect on use</span><em>All notifications off, one week</em></figcaption></figure><figure class="sp sm"><span class="no">VII</span><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="20" width="68" height="62" rx="3"/><path d="M16 34h68M30 14v12M70 14v12"/><path d="M28 46h8M46 46h8M64 46h8M28 60h8M46 60h8M28 72h8M46 72h8M64 72h8"/><circle cx="68" cy="60" r="8"/></svg><figcaption><b>Playing by appointment</b><span class="mk l"><i></i>More repeat use</span><em>Intact vs broken streaks, outside social media</em></figcaption></figure><figure class="sp sn"><span class="no">VIII</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 86h12v-10h12v-10h12v-10h12v-10h12v-10h12v-10h8"/><path d="M86 10l2 4 4 .5-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.5z"/></svg><figcaption><b>Grinding</b><span class="mk n"><i></i>No experiment found</span></figcaption></figure><figure class="sp sn"><span class="no">IX</span><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="18" width="56" height="64" rx="2"/><path d="M4 50h20m-6-6l6 6-6 6"/><path d="M34 30h32v40H40V40h18v20H48v-10h4"/></svg><figcaption><b>Roach motel: easy in, hard out</b><span class="mk n"><i></i>No experiment found</span></figcaption></figure><figure class="sp sn"><span class="no">X</span><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="32"/><path d="M50 22v4M50 74v4M22 50h4M74 50h4"/><circle cx="50" cy="50" r="2"/></svg><figcaption><b>Time fog</b><span class="mk n"><i></i>No experiment found</span><em>Hidden time spent, in apps</em></figcaption></figure><figure class="sp sn"><span class="no">XI</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 24h64v36H46l-14 12V60H18z"/><circle cx="38" cy="42" r="2.4"/><circle cx="50" cy="42" r="2.4"/><circle cx="62" cy="42" r="2.4"/></svg><figcaption><b>Fake social notifications</b><span class="mk n"><i></i>No experiment found</span></figcaption></figure><figure class="sp key"><figcaption><b>Key</b><span class="mk t"><i></i>Tested: more use</span><span class="mk l"><i></i>Partial: indirect, or no clear effect</span><span class="mk n"><i></i>No experiment on use found</span></figcaption></figure></div>
+<div class="pf">Patterns from a review of 43 papers (Monge Roffarello, Lukoff &amp; De Russis, 2023). Evidence from our search, December 2026. Know a study we missed? Tell us.</div></div>
+<p>What has been tested: turning off autoplay on Netflix shortened viewing sessions. In a large experiment on Facebook and Instagram during the 2020 US election, people moved to a simple newest-first feed spent much less time on the platforms. And in a one-week randomised trial with 205 people in the Netherlands, turning off notifications did not change how often people checked their phone or how long they used it; they did report more fear of missing out. Endless scrolling, the feature most often blamed, was tested in one small study of 20 people on TikTok: replacing it with a "load more" button made no clear difference to how in control people felt, while switching off autoplay did. Time spent was not measured.</p>
+
+</div>
+
+<div class="st">
+<p class="kick">More than we want</p>
+<div class="big2"><b>1 in 3</b></div>
+<p>In a randomised experiment with nearly 2,000 American adults, economists estimated that about a third of the time people spent on social media apps, browsers and YouTube came from self-control problems: time they would not spend if they could stick to their own plans. It is an estimate from a model, based on one study, and it varied widely from person to person.</p>
+<p>The same experiment tested what helps. People given a tool to set daily limits that were hard to override used social media about 16% less. People paid to cut back still used it less six weeks after the payments stopped, a sign that habits carry over.</p>
+</div>
+
+<div class="st">
+<p class="kick">Habit, not only choice</p>
+<p class="say">With repetition, use moves from decision to routine.</p>
+<p>In Instagram and Facebook data, frequent posters responded less to likes than occasional users did. Habit researchers argue that habit, more than addiction, explains why heavy users find it hard to stop: routines are triggered by places and moments, like the train or bed. This research is about posting; scrolling has not been studied this way.</p>
+</div>
+
+<div class="st" id="btry">
+<p class="kick">What you can try</p>
+<ul class="trylist">
+<li><span class="mk t"><i></i>Tested, one large experiment</span><strong>Set a daily limit in advance that is hard to override</strong><span class="w">Reminders you can simply dismiss may work less well.</span></li>
+<li><span class="mk t"><i></i>Tested, few studies</span><strong>Turn off autoplay</strong><span class="w">Shortened viewing in experiments.</span></li>
+<li><span class="mk l"><i></i>Promising, partly tested</span><strong>Add a short pause before an app opens</strong><span class="w">App openings dropped in a study without a control group, run with the app's maker; a separate controlled online test also found an effect.</span></li>
+<li><span class="mk n"><i></i>Plausible, not tested</span><strong>Change the cue</strong><span class="w">Charge the phone outside the bedroom, move the app off the home screen.</span></li>
+</ul>
+<p style="margin-top:14px;font-size:15px">Finding it hard to stop is common, not a personal failing. A review of treatments for "digital addiction" found the evidence for all of them weak so far. If scrolling feels out of control, a doctor or psychologist can help.</p>
+</div>
+
+<div class="st" id="b15">
+<p class="kick">Go deeper</p>
+<details class="more"><summary>"It's a slot machine for dopamine"</summary><div class="in"><p>Researchers do compare unpredictable rewards to gambling, and likes have been shown to work like rewards for posting. But no study in these reviews measured scrolling acting on the brain the way gambling does. Brain claims often sound more certain than the research behind them.</p></div></details>
+<details class="more"><summary>"It's an addiction"</summary><div class="in"><p>It depends what is meant. The economists behind the large experiment use "digital addiction" in a technical sense: habit plus self-control problems. Habit researchers prefer "strong habit". Social media addiction is not a diagnosis in the main medical manuals; the WHO recognises gaming disorder, and the American manual lists internet gaming disorder only for further study.</p></div></details>
+<details class="more" id="bage"><summary>By age</summary><div class="in">
+<p><strong>Teenagers.</strong> The link between low self-control and problem use looked similar for teenagers and adults across 57 groups. One brain-scan study of 169 teens linked habitual checking to differently developing responses to social feedback; a link, not a cause.</p>
+<p><strong>Adults.</strong> The large experiment covered ages 18 to 64, average 34.</p>
+<p><strong>Children and older adults.</strong> We have not found studies on why they find it hard to stop.</p></div></details>
+<details class="more"><summary>The research this page is based on</summary><div class="in">
+<p>This page rests on reviews. Single studies appear only as examples.</p>
+<ul class="src">
+<li><a href="https://doi.org/10.1145/3544548.3580729">Monge Roffarello, Lukoff &amp; De Russis 2023, CHI</a> · Review of 43 papers on attention-capturing design; eleven patterns. <span class="why">Read in full.</span></li>
+<li><a href="https://arxiv.org/abs/2604.15323">Schaffner, Heysen &amp; Chetty 2026</a> · Review of 27 papers of experiments on manipulative design. Not yet peer-reviewed. <span class="why">Partly read.</span></li>
+<li><a href="https://jeseh.net/index.php/jeseh/article/view/722">Simsir-Gokalp &amp; Akyurek 2024</a> · Review of 57 samples (29,576 people): self-control and problem social media use. <span class="why">Abstract read.</span></li>
+<li><a href="https://doi.org/10.2196/59656">Lu et al. 2025, JMIR</a> · Review of reviews on treatments for digital addiction: evidence weak. <span class="why">Abstract read.</span></li>
+<li>Example studies: <a href="https://doi.org/10.1257/aer.20210867">Allcott, Gentzkow &amp; Song 2022</a> (large experiment, summary read); <a href="https://doi.org/10.1145/3710928">Schaffner et al. 2025</a> (Netflix autoplay); <a href="https://doi.org/10.1126/science.abp9364">Guess et al. 2023, Science</a> (ranked vs newest-first feeds, abstract read); <a href="https://doi.org/10.1080/15213269.2024.2334025">Media Psychology 2025</a> (turning off notifications, abstract read); <a href="https://iris.polito.it/retrieve/15d05b0d-fa80-463c-ada4-6003a1e181c8/3772363.3798790.pdf">Monge Roffarello &amp; De Luca 2026</a> (TikTok feed design, 20 people, read in full); <a href="https://doi.org/10.1093/jcr/ucac029">Silverman &amp; Barasch 2023</a> (streaks, summary read); <a href="https://dornsife.usc.edu/wendy-wood/wp-content/uploads/sites/183/2024/01/Anderson.Wood_.Motiv_.Sci_.2023.pdf">Anderson &amp; Wood 2023</a> (habits); <a href="https://doi.org/10.1073/pnas.2213114120">Grüning et al. 2023</a> (pause app, read in full); <a href="https://doi.org/10.1001/jamapediatrics.2022.4924">Maza et al. 2023</a> (teens).</li>
+</ul></div></details>
+<details class="more"><summary>How we judged the evidence</summary><div class="in"><p>Experiments that randomly assign people count as evidence of cause, but only for what they measured. Surveys show links. Two of the reviews here are only partly read; they are marked, and will be read in full before this page leaves draft. <a href="#evidence">Our method →</a></p></div></details>
+</div>
+
+<div class="st">
+<p class="kick">More about scrolling</p>
+<ul class="rel" id="relq2"></ul>
+</div>
+<p style="font-size:13.5px;color:var(--mut);margin:24px 0 40px">Version 0.2, draft · Not yet expert-reviewed</p>
+</div></div>
+</section>

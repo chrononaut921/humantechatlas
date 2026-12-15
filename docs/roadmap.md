@@ -1,0 +1,32 @@
+# Roadmap
+
+## Phase 0: set up (Dec 2026) ✅
+- [x] Repository with page files, a build script, screenshots and a Codex check
+- [x] Rules in `CLAUDE.md`, checklist in `docs/page-checklist.md`
+
+## Phase 1: finish the Scrolling set
+Pages (route → status):
+- [x] `scrolling`: What does scrolling do to your attention? (draft v0.2, Plate 2)
+- [x] `stop`: Why is it so hard to stop scrolling? (draft v0.2, Plate 1)
+  - [ ] Read in full: the Schaffner 2026 review, Simsir-Gokalp 2024, Lu 2025, Guess 2023
+- [ ] What do the algorithms choose for you?
+- [ ] Does what you watch matter more than how long?
+- [ ] Is it harder to stop when you are tired?
+- [ ] What happens in the brain?
+- [ ] Does scrolling affect your mood?
+
+## Phase 2: ready to show
+- [ ] Rebuild the home page around topic sets (Scrolling first), in the plate style
+- [ ] Rebuild the "How we judge evidence" page to match the actual method
+- [ ] Decide on a name
+- [ ] Have one researcher review two pages
+- [ ] Editor's name on the site
+- [ ] Publish publicly (quiet launch)
+
+## Phase 3: next topic set
+- [ ] AI chatbots (topic list in the claude.ai Sheet "Topics by life stage")
+
+## Parked
+- Interactives (the letter-count demo failed; revisit once content works)
+- Robots (horizon section)
+- An illustrator for the plates

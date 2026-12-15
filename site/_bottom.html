@@ -1,0 +1,82 @@
+
+</main>
+
+<footer style="border-top:1px solid var(--line);padding:22px 0 30px;font-size:14px;color:var(--mut)"><div class="wrap">Human Technology Atlas (working title) · Prototype · <a href="#evidence">How we judge evidence</a> · No tracking</div></footer>
+
+<script>
+{
+const T=[
+ {n:'Attention & thought',c:'var(--t1)',fg:'#1A1916',qs:[['What does scrolling do to your attention?','scrolling'],['When does asking AI become letting it think for you?'],['Does a phone nearby affect how well you think?']]},
+ {n:'Emotions',c:'var(--t2)',fg:'#FFFFFF',qs:[['What does constant validation do to you?'],["Do friends' highlight reels change how you feel?"],['Does scrolling affect your mood?']]},
+ {n:'Relationships',c:'var(--t3)',fg:'#1A1916',qs:[['Why do some people find phone calls stressful?'],['What does a phone on the table do to time together?'],['Why does a chatbot seem to understand you so well?']]},
+ {n:'Beliefs',c:'var(--t4)',fg:'#FFFFFF',qs:[['Why can your feed make the world seem angrier?'],['Do we each live in our own information world?'],['Can a chatbot change what you believe?']]},
+ {n:'Society',c:'var(--t5)',fg:'#1A1916',qs:[['Do we talk to strangers less than we used to?'],['Who benefits from AI, and who gets misled?'],['What happens to shared reality when everyone has a private answer machine?']]},
+ {n:'Your choices',c:'var(--t6)',fg:'#F2EDE3',qs:[['Why is it so hard to stop scrolling?','stop'],['Do school phone bans work?'],['What happens when people take a break?']]}
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const qli=q=>q[1]?`<li><a class="q" href="#${q[1]}">${esc(q[0])}</a><span class="tag" style="color:var(--t4)">Read</span></li>`:`<li><span class="q">${esc(q[0])}</span><span class="soon">Being researched</span></li>`;
+const terr=document.getElementById('terr');let open=-1;
+function drawT(){
+ const cols=matchMedia('(max-width:860px)').matches?2:3;let h='';
+ T.forEach((t,i)=>{
+  h+=`<button class="tile" style="background:${t.c};color:${t.fg}" aria-expanded="${open===i}" aria-controls="panel" data-i="${i}"><span class="n">${esc(t.n)}</span><span class="q">${esc(t.qs[0][0])}</span></button>`;
+  const rowEnd=(i%cols===cols-1)||i===T.length-1;
+  if(open>=0&&rowEnd&&Math.floor(open/cols)===Math.floor(i/cols)){const o=T[open];h+=`<div class="panel" id="panel"><h3>${esc(o.n)}</h3><ul>${o.qs.map(qli).join('')}</ul><p style="margin:10px 0 0"><a href="#questions" style="font-weight:600">All questions in ${esc(o.n)} →</a></p></div>`}
+ });
+ terr.innerHTML=h;
+}
+terr.addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;const i=+b.dataset.i;open=open===i?-1:i;drawT();const p=document.getElementById('panel');if(p)p.scrollIntoView({block:'nearest',behavior:'smooth'})});
+addEventListener('resize',drawT);drawT();
+const INV=['Why do some people find phone calls stressful?','Why does a chatbot seem to understand you so well?','What happens when people grieve with an AI version of someone who died?','Do school phone bans work?','Why can your feed make the world seem angrier?','Do we talk to strangers less than we used to?','When does a group chat make friendships stronger?','Can short videos teach you something that sticks?'];
+document.getElementById('inv').innerHTML=INV.map(q=>`<li><span class="q">${esc(q)}</span><span class="soon" style="font-size:13px;color:var(--mut)">In research</span></li>`).join('');
+document.getElementById('allq').innerHTML=T.map(t=>`<h2><i style="background:${t.c}"></i>${esc(t.n)}</h2><ul class="rel" style="list-style:none;margin:0;padding:0">${t.qs.map(q=>q[1]?`<li><a class="q" style="font-size:19px" href="#${q[1]}">${esc(q[0])}</a><span class="tag" style="color:var(--t4)">Read</span></li>`:`<li><span class="q" style="font-size:19px">${esc(q[0])}</span><span style="font-size:13px;color:var(--mut)">Being researched</span></li>`).join('')}</ul>`).join('');
+const H=[
+['What does scrolling do to your attention?','Short-term dips in memory and focus, the open question of long-term change, and getting back to a task.','scrolling'],
+['Why is it so hard to stop?','No natural end, unpredictable rewards, habit, and underestimating ourselves.','stop'],
+['What do the algorithms choose for you?','How feeds rank content, what they optimise for, and what experiments with platforms have found.'],
+['Does what you watch matter more than how long?','Passive and active use, comparison, outrage, and learning from short videos.'],
+['Is it harder to stop when you are tired?','Late-night scrolling, sleep, and why the popular idea that willpower runs out has not held up.'],
+['What happens in the brain?','Dopamine, reward and the frontal cortex: what brain studies can show, and what popular claims go beyond.'],
+['Does scrolling affect your mood?','Boredom, comparison, wellbeing, and why results differ between people.']];
+const hl=h=>h[2]?`<li class="open"><a class="q" href="#${h[2]}">${esc(h[0])}</a><p>${esc(h[1])}</p><span class="st">Read →</span></li>`:`<li><span class="q">${esc(h[0])}</span><p>${esc(h[1])}</p><span class="st" style="color:var(--mut)">Being researched</span></li>`;
+document.getElementById('hub').innerHTML=H.map(hl).join('');
+const rq=me=>H.filter(h=>h[2]!==me).map(h=>h[2]?`<li><a class="q" style="font-size:19px" href="#${h[2]}">${esc(h[0])}</a><span class="tag" style="color:var(--t4)">Read</span></li>`:`<li><span class="q" style="font-size:19px">${esc(h[0])}</span><span style="color:var(--mut);font-size:13px">Being researched</span></li>`).join('')+'<li><a href="#scroll" style="font-weight:600">All scrolling questions →</a></li>';
+document.getElementById('relq').innerHTML=rq('scrolling');document.getElementById('relq2').innerHTML=rq('stop');
+const S=[
+['Nguyen et al. 2025','https://doi.org/10.1037/bul0000498','Meta-analysis of 71 studies: short-video use linked with poorer attention and self-control, more so for compulsive use','Link','Emerging'],
+['Chiossi et al. 2023','https://doi.org/10.1145/3544548.3580778','Lab, 60 adults: 10 minutes of own TikTok feed: planned actions caught fell from about 80% to 49%; no significant drop after rest, Twitter or YouTube','Cause, short-term','Emerging'],
+['Luo et al. 2025','https://doi.org/10.3390/bs15081070','Lab, 72 students: 30 minutes of short videos removed the benefit of preparing for a task switch','Cause, short-term','Emerging'],
+['Li et al. 2025','https://doi.org/10.1038/s41539-025-00378-3','Lab, 113 people: random short videos impaired memory for a following film; personalised videos did not','Cause, short-term','Emerging'],
+['Mahakud & Thapliyal 2026','https://doi.org/10.1177/09727531261424994','Lab, 48 adults: multi-clip "sludge" impaired sustained attention; ordinary short videos did not differ from none','Cause, short-term','Emerging'],
+['Lin et al. 2024','https://doi.org/10.1145/3613905.3651018','18-day field study, 41 people: changing viewing time mostly did not change sustained attention (summary only read so far)','Cause, field','Emerging, draft'],
+['Schaffner et al. 2025','https://doi.org/10.1145/3710928','Field, 76 Netflix users: autoplay off, sessions about 18 minutes shorter','Cause','Emerging'],
+['Alin et al. 2026','https://doi.org/10.1145/3772318.3791716','Lab, 48 young adults: autoplay off or added friction, fewer videos watched, less enjoyment','Cause, short-term','Emerging'],
+['Jiang et al. 2025','https://doi.org/10.3390/bs15070930','Lab, 56 students: time misjudged after both short videos and reading, with no clear difference','Cause, short-term','Emerging'],
+['Ra et al. 2018','https://doi.org/10.1001/jama.2018.8931','2-year cohort, 2,587 teens: frequent digital media use linked to later self-reported ADHD symptoms','Link over time','Emerging'],
+['Leroy 2009','https://doi.org/10.1016/j.obhdp.2009.04.002','Two lab experiments: unfinished tasks leave "attention residue" that hurts the next task (work tasks, not phones)','Cause, short-term','Emerging'],
+['Mark (interview, 2006)','https://news.gallup.com/businessjournal/23146/too-many-interruptions-work.aspx','Observation of 36 office workers: interrupted work resumed after about 23 minutes, often with other tasks in between','Description','Small, pre-smartphone'],
+['Lillard & Peterson 2011','https://doi.org/10.1542/peds.2010-1919','Lab, 60 four-year-olds: 9 minutes of a fast-paced cartoon impaired executive function right after (TV)','Cause, short-term','Emerging']];
+const S2=[
+['Allcott, Gentzkow & Song 2022','https://doi.org/10.1257/aer.20210867','Randomised field experiment, 1,933 US adults, 3 months: a limit tool cut use about 16%; paid reduction still showed 6 weeks later; model estimate: about a third of use from self-control problems','Cause','Moderately supported'],
+['Schaffner et al. 2025','https://doi.org/10.1145/3710928','Field, 76 Netflix users: autoplay off, sessions about 18 minutes shorter','Cause','Emerging'],
+['Alin et al. 2026','https://doi.org/10.1145/3772318.3791716','Lab, 48 young adults: autoplay off or added friction, fewer videos watched, less enjoyment','Cause, short-term','Emerging'],
+['Rixen et al. 2023','https://doi.org/10.1145/3604275','Field, 46 people, one week: most reasons to stop scrolling came from surroundings, not the app','Description','Emerging'],
+['Lindström et al. 2021','https://doi.org/10.1038/s41467-020-19607-x','Over a million posts, 4,000+ people, plus online experiment (176): posting follows reward learning','Modelling, cause for posting','Emerging'],
+['Anderson & Wood 2023','https://dornsife.usc.edu/wendy-wood/wp-content/uploads/sites/183/2024/01/Anderson.Wood_.Motiv_.Sci_.2023.pdf','Instagram and Facebook data: frequent posters kept posting regardless of likes','Link','Emerging'],
+['Grüning et al. 2023','https://doi.org/10.1073/pnas.2213114120','Pause app, 280 users over 6 weeks: app openings down 57%; no control group, co-author built the app; plus online experiment (500)','Link (field), cause (online)','Emerging'],
+['Maza et al. 2023','https://doi.org/10.1001/jamapediatrics.2022.4924','3-year brain-scan study, 169 teens: habitual checking linked to differently developing responses to social feedback','Link','Emerging']];
+const _s2=document.getElementById('studies2');if(_s2)_s2.innerHTML=S2.map(s=>`<tr><td><a href="${s[1]}">${esc(s[0])}</a></td><td>${esc(s[2])}</td><td>${esc(s[3])}</td><td><span class="lab l-em">${esc(s[4])}</span></td></tr>`).join('');
+const _st=document.getElementById('studies');if(_st)_st.innerHTML=S.map(s=>`<tr><td><a href="${s[1]}">${esc(s[0])}</a></td><td>${esc(s[2])}</td><td>${esc(s[3])}</td><td><span class="lab l-em">${esc(s[4])}</span></td></tr>`).join('');
+
+const rb=document.getElementById('revBtn'),ra=document.getElementById('revAns');
+rb.addEventListener('click',()=>{const o=ra.hidden;ra.hidden=!o;rb.setAttribute('aria-expanded',o);rb.textContent=o?'Hide':'Does it last?'});
+const V=['home','scroll','scrolling','stop','questions','evidence','help'];
+function route(){let h=location.hash.slice(1)||'home';let v=V.includes(h)?h:null;
+ if(!v){const el=document.getElementById(h);if(el&&el.closest('#v-scrolling'))v='scrolling';else if(el&&el.closest('#v-stop'))v='stop';else v='home'}
+ V.forEach(x=>document.getElementById('v-'+x).hidden=x!==v);
+ if(V.includes(h))scrollTo(0,0);else{const el=document.getElementById(h);if(el)el.scrollIntoView()}}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
