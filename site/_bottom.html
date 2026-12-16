@@ -6,7 +6,7 @@
 <script>
 {
 const T=[
- {n:'Attention & thought',c:'var(--t1)',fg:'#1A1916',qs:[['What does scrolling do to your attention?','scrolling'],['When does asking AI become letting it think for you?'],['Does a phone nearby affect how well you think?']]},
+ {n:'Attention & thought',c:'var(--t1)',fg:'#1A1916',qs:[['What does scrolling do to your attention?','scrolling'],['What do the algorithms choose for you?','algorithms'],['When does asking AI become letting it think for you?'],['Does a phone nearby affect how well you think?']]},
  {n:'Emotions',c:'var(--t2)',fg:'#FFFFFF',qs:[['What does constant validation do to you?'],["Do friends' highlight reels change how you feel?"],['Does scrolling affect your mood?']]},
  {n:'Relationships',c:'var(--t3)',fg:'#1A1916',qs:[['Why do some people find phone calls stressful?'],['What does a phone on the table do to time together?'],['Why does a chatbot seem to understand you so well?']]},
  {n:'Beliefs',c:'var(--t4)',fg:'#FFFFFF',qs:[['Why can your feed make the world seem angrier?'],['Do we each live in our own information world?'],['Can a chatbot change what you believe?']]},
@@ -19,7 +19,9 @@ const terr=document.getElementById('terr');let open=-1;
 function drawT(){
  const cols=matchMedia('(max-width:860px)').matches?2:3;let h='';
  T.forEach((t,i)=>{
-  h+=`<button class="tile" style="background:${t.c};color:${t.fg}" aria-expanded="${open===i}" aria-controls="panel" data-i="${i}"><span class="n">${esc(t.n)}</span><span class="q">${esc(t.qs[0][0])}</span></button>`;
+  const lead=t.qs[0];
+  const leadTag=lead[1]?`<span class="tag" style="border-color:currentColor">Read →</span>`:`<span class="tag" style="border-color:currentColor;border-style:dashed;opacity:.75">In research</span>`;
+  h+=`<button class="tile" style="background:${t.c};color:${t.fg}" aria-expanded="${open===i}" aria-controls="panel" data-i="${i}"><span class="n">${esc(t.n)}</span><div style="display:flex;flex-direction:column;gap:8px"><span class="q">${esc(lead[0])}</span>${leadTag}</div></button>`;
   const rowEnd=(i%cols===cols-1)||i===T.length-1;
   if(open>=0&&rowEnd&&Math.floor(open/cols)===Math.floor(i/cols)){const o=T[open];h+=`<div class="panel" id="panel"><h3>${esc(o.n)}</h3><ul>${o.qs.map(qli).join('')}</ul><p style="margin:10px 0 0"><a href="#questions" style="font-weight:600">All questions in ${esc(o.n)} →</a></p></div>`}
  });
