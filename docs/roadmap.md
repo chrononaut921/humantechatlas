@@ -11,7 +11,8 @@ Pages (route → status):
   - [ ] Read in full: the Schaffner 2026 review, Simsir-Gokalp 2024, Lu 2025
   - [x] Guess 2023 — now read in full (for the `algorithms` page); update stop.html's source mark too
 - [x] `algorithms`: What do the algorithms choose for you? (draft v0.1, Plate 2)
-  - [ ] Read in full: Gauthier et al. 2026 (Nature, X feed-switching), Piccardi et al. 2025 (Science, reranking hostility) — both currently secondary-reporting-only
+  - [x] Piccardi et al. 2025 (Science, reranking hostility) — now read in full (preprint)
+  - [ ] Gauthier et al. 2026 (Nature, X feed-switching) — read via a detailed institutional summary (Paris School of Economics), not the published paper; get the actual paper if access becomes available
 - [ ] Does what you watch matter more than how long?
 - [ ] Is it harder to stop when you are tired?
 - [ ] What happens in the brain?
