@@ -15,7 +15,8 @@ Pages (route → status):
   - [ ] Gauthier et al. 2026 (Nature, X feed-switching) — read via a detailed institutional summary (Paris School of Economics), not the published paper; get the actual paper if access becomes available
 - [x] `watch`: Does what you watch matter more than how long? (draft v0.1, Plate 2)
   - [ ] Read in full: Li, Corkish & Werner-Seidler 2025 (Cognition and Emotion), currently abstract only
-- [ ] Is it harder to stop when you are tired?
+- [x] `tired`: Is it harder to stop when you are tired? (draft v0.1, Plate 1)
+  - [ ] Read in full: Dang et al. 2025 (now a central, contested claim), Choong et al. 2025, Guarana et al. 2021 — currently summaries only
 - [ ] What happens in the brain?
 - [ ] Does scrolling affect your mood?
 
