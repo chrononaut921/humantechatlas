@@ -20,7 +20,8 @@ Pages (route → status):
 - [x] `brain`: What happens in the brain? (draft v0.1, Plate 1)
   - [ ] Read in full: Skalaban et al. 2026, Dores &amp; Peixoto 2025 — currently summaries only
   - [ ] Separately: `scrolling.html`'s "By age" brain-connectivity claim is uncited in `research/scrolling.md`; likely source identified (Miller et al. 2023, Cortex) — add citation there
-- [ ] Does scrolling affect your mood?
+- [x] `mood`: Does scrolling affect your mood? (draft v0.1, Plate 2) — **Scrolling set complete (7/7)**
+  - [ ] Get full citation + read in full: "Cleansing the feed" RCT (N=133); read in full: Beyens et al. 2021 results section, the 2026 comparison preprint, McComb et al. 2023
 
 ## Phase 2: ready to show
 - [ ] Rebuild the home page around topic sets (Scrolling first), in the plate style
