@@ -38,12 +38,12 @@ const H=[
 ['What do the algorithms choose for you?','How feeds rank content, what they optimise for, and what experiments with platforms have found.','algorithms'],
 ['Does what you watch matter more than how long?','Passive and active use, comparison, outrage, and learning from short videos.','watch'],
 ['Is it harder to stop when you are tired?','Late-night scrolling, sleep, and why the popular idea that willpower runs out has not held up.','tired'],
-['What happens in the brain?','Dopamine, reward and the frontal cortex: what brain studies can show, and what popular claims go beyond.'],
+['What happens in the brain?','Dopamine, reward and the frontal cortex: what brain studies can show, and what popular claims go beyond.','brain'],
 ['Does scrolling affect your mood?','Boredom, comparison, wellbeing, and why results differ between people.']];
 const hl=h=>h[2]?`<li class="open"><a class="q" href="#${h[2]}">${esc(h[0])}</a><p>${esc(h[1])}</p><span class="st">Read →</span></li>`:`<li><span class="q">${esc(h[0])}</span><p>${esc(h[1])}</p><span class="st" style="color:var(--mut)">Being researched</span></li>`;
 document.getElementById('hub').innerHTML=H.map(hl).join('');
 const rq=me=>H.filter(h=>h[2]!==me).map(h=>h[2]?`<li><a class="q" style="font-size:19px" href="#${h[2]}">${esc(h[0])}</a><span class="tag" style="color:var(--t4)">Read</span></li>`:`<li><span class="q" style="font-size:19px">${esc(h[0])}</span><span style="color:var(--mut);font-size:13px">Being researched</span></li>`).join('')+'<li><a href="#scroll" style="font-weight:600">All scrolling questions →</a></li>';
-document.getElementById('relq').innerHTML=rq('scrolling');document.getElementById('relq2').innerHTML=rq('stop');document.getElementById('relq3').innerHTML=rq('algorithms');document.getElementById('relq4').innerHTML=rq('watch');document.getElementById('relq5').innerHTML=rq('tired');
+document.getElementById('relq').innerHTML=rq('scrolling');document.getElementById('relq2').innerHTML=rq('stop');document.getElementById('relq3').innerHTML=rq('algorithms');document.getElementById('relq4').innerHTML=rq('watch');document.getElementById('relq5').innerHTML=rq('tired');document.getElementById('relq6').innerHTML=rq('brain');
 const S=[
 ['Nguyen et al. 2025','https://doi.org/10.1037/bul0000498','Meta-analysis of 71 studies: short-video use linked with poorer attention and self-control, more so for compulsive use','Link','Emerging'],
 ['Chiossi et al. 2023','https://doi.org/10.1145/3544548.3580778','Lab, 60 adults: 10 minutes of own TikTok feed: planned actions caught fell from about 80% to 49%; no significant drop after rest, Twitter or YouTube','Cause, short-term','Emerging'],
@@ -72,9 +72,9 @@ const _st=document.getElementById('studies');if(_st)_st.innerHTML=S.map(s=>`<tr>
 
 const rb=document.getElementById('revBtn'),ra=document.getElementById('revAns');
 rb.addEventListener('click',()=>{const o=ra.hidden;ra.hidden=!o;rb.setAttribute('aria-expanded',o);rb.textContent=o?'Hide':'Does it last?'});
-const V=['home','scroll','scrolling','stop','algorithms','watch','tired','questions','evidence','help'];
+const V=['home','scroll','scrolling','stop','algorithms','watch','tired','brain','questions','evidence','help'];
 function route(){let h=location.hash.slice(1)||'home';let v=V.includes(h)?h:null;
- if(!v){const el=document.getElementById(h);if(el&&el.closest('#v-scrolling'))v='scrolling';else if(el&&el.closest('#v-stop'))v='stop';else if(el&&el.closest('#v-algorithms'))v='algorithms';else if(el&&el.closest('#v-watch'))v='watch';else if(el&&el.closest('#v-tired'))v='tired';else v='home'}
+ if(!v){const el=document.getElementById(h);if(el&&el.closest('#v-scrolling'))v='scrolling';else if(el&&el.closest('#v-stop'))v='stop';else if(el&&el.closest('#v-algorithms'))v='algorithms';else if(el&&el.closest('#v-watch'))v='watch';else if(el&&el.closest('#v-tired'))v='tired';else if(el&&el.closest('#v-brain'))v='brain';else v='home'}
  V.forEach(x=>document.getElementById('v-'+x).hidden=x!==v);
  if(V.includes(h))scrollTo(0,0);else{const el=document.getElementById(h);if(el)el.scrollIntoView()}}
 addEventListener('hashchange',route);route();
