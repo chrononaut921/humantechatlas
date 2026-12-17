@@ -1,6 +1,6 @@
-# Human Technology Atlas: rules for every session
+# Human Tech Atlas: rules for every session
 
-A free public website explaining what research shows about how technology (social media, messaging, AI chatbots) changes how people think, feel, relate and see the world. Working title; the name is not decided. Owner: Cristian. Read `docs/spec.md` for the full vision and decisions.
+A free public website explaining what research shows about how technology (social media, messaging, AI chatbots) changes how people think, feel, relate and see the world. Domain: humantechatlas.org. Owner: Cristian. Read `docs/spec.md` for the full vision and decisions.
 
 ## Non-negotiable rules
 
@@ -48,7 +48,7 @@ Keep pages short: about half of what feels necessary. No rounded card grids, pas
 
 ## Commands
 
-- Build: `python3 scripts/build.py`. This writes `dist/index.html` and an offline single file, `dist/Human Technology Atlas.html`.
+- Build: `python3 scripts/build.py`. This writes `dist/index.html` and an offline single file, `dist/Human Tech Atlas.html`.
 - Screenshots and JavaScript errors: `python3 scripts/screenshot.py scrolling stop`.
 - Independent check: `scripts/codex_check.sh stop dist/shots/stop-desktop.png`.
 - Commit after each finished step, with a clear message.

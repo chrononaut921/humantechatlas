@@ -27,4 +27,4 @@ Copy this list into `research/<page>.md` and tick off each step.
 ## 5. Finish
 - [ ] Every source in "Go deeper" is marked "read in full" or "abstract read".
 - [ ] Commit. Update `docs/roadmap.md`.
-- [ ] Copy `dist/Human Technology Atlas.html` wherever it's needed.
+- [ ] Copy `dist/Human Tech Atlas.html` wherever it's needed.

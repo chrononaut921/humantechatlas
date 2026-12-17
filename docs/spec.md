@@ -1,4 +1,4 @@
-# Human Technology Atlas — spec v0.4 (15 Dec 2026)
+# Human Tech Atlas — spec v0.4 (15 Dec 2026)
 
 The master copy lives in the claude.ai Project "AI and safety" (`claude/human-technology-atlas-spec-v0.4.md`). This is a copy for working sessions.
 
@@ -16,6 +16,7 @@ The master copy lives in the claude.ai Project "AI and safety" (`claude/human-te
 - No life-stage filters; instead, a "By age" section on every page.
 - Concept vocabulary labels (Established construct / Emerging term / Popular term): build in v0.5.
 - Resources such as offline clubs are framed as activities, not proven cures.
+- Name: Human Tech Atlas (domain humantechatlas.org).
 
 ## 3. Topics noted
 - **Hitting the limit (AI):** stopping work when AI usage limits run out, and the anxiety or relief that comes with it. Only usage surveys so far (Workday Oct 2026: about half of AI users hit a limit in the past month; Pragmatic Engineer: about 30%). No research on the emotional side. Framing: "a usage limit is a stopping cue nobody chose."
@@ -46,5 +47,4 @@ See `CLAUDE.md`. Also:
 - Next: AI chatbots (topic list in the claude.ai Sheet "Topics by life stage").
 
 ## 8. Open
-- The name of the site.
 - Whether communication through technology gets its own section.

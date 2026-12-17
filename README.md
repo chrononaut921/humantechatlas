@@ -1,4 +1,4 @@
-# Human Technology Atlas (working title)
+# Human Tech Atlas
 
 A free public website about what research shows on how technology changes how we think, feel, relate and see the world.
 
@@ -9,7 +9,7 @@ A free public website about what research shows on how technology changes how we
 4. Ask Claude, for example: "Next page from the roadmap, follow the checklist."
 
 ## Build
-`python3 scripts/build.py` → `dist/index.html` (for publishing) and `dist/Human Technology Atlas.html` (a single file to open offline).
+`python3 scripts/build.py` → `dist/index.html` (for publishing) and `dist/Human Tech Atlas.html` (a single file to open offline).
 
 ## Where things are
 - `CLAUDE.md`: rules for every session

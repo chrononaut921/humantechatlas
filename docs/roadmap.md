@@ -25,7 +25,7 @@ Pages (route → status):
 ## Phase 2: ready to show
 - [ ] Rebuild the home page around topic sets (Scrolling first), in the plate style
 - [ ] Rebuild the "How we judge evidence" page to match the actual method
-- [ ] Decide on a name
+- [x] Decide on a name (Human Tech Atlas, humantechatlas.org)
 - [ ] Have one researcher review two pages
 - [ ] Editor's name on the site
 - [ ] Publish publicly (quiet launch)
