@@ -19,9 +19,10 @@ const terr=document.getElementById('terr');let open=-1;
 function drawT(){
  const cols=matchMedia('(max-width:860px)').matches?2:3;let h='';
  T.forEach((t,i)=>{
-  const lead=t.qs[0];
-  const leadTag=lead[1]?`<span class="tag" style="border-color:currentColor">Read →</span>`:`<span class="tag" style="border-color:currentColor;border-style:dashed;opacity:.75">In research</span>`;
-  h+=`<button class="tile" style="background:${t.c};color:${t.fg}" aria-expanded="${open===i}" aria-controls="panel" data-i="${i}"><span class="n">${esc(t.n)}</span><div style="display:flex;flex-direction:column;gap:8px"><span class="q">${esc(lead[0])}</span>${leadTag}</div></button>`;
+  const lead=t.qs[0];const done=!!lead[1];
+  const bg=done?t.c:'var(--card)',fg=done?t.fg:'var(--ink)',bd=done?'none':`1.5px dashed ${t.c}`;
+  const leadTag=done?`<span class="tag" style="border-color:currentColor">Read →</span>`:`<span class="tag" style="border-color:${t.c};color:var(--mut)">In research</span>`;
+  h+=`<button class="tile" style="background:${bg};color:${fg};border:${bd}" aria-expanded="${open===i}" aria-controls="panel" data-i="${i}"><span class="n">${esc(t.n)}</span><div style="display:flex;flex-direction:column;gap:8px"><span class="q">${esc(lead[0])}</span>${leadTag}</div></button>`;
   const rowEnd=(i%cols===cols-1)||i===T.length-1;
   if(open>=0&&rowEnd&&Math.floor(open/cols)===Math.floor(i/cols)){const o=T[open];h+=`<div class="panel" id="panel"><h3>${esc(o.n)}</h3><ul>${o.qs.map(qli).join('')}</ul><p style="margin:10px 0 0"><a href="#questions" style="font-weight:600">All questions in ${esc(o.n)} →</a></p></div>`}
  });
@@ -29,8 +30,6 @@ function drawT(){
 }
 terr.addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;const i=+b.dataset.i;open=open===i?-1:i;drawT();const p=document.getElementById('panel');if(p)p.scrollIntoView({block:'nearest',behavior:'smooth'})});
 addEventListener('resize',drawT);drawT();
-const INV=['Why do some people find phone calls stressful?','Why does a chatbot seem to understand you so well?','What happens when people grieve with an AI version of someone who died?','Do school phone bans work?','Why can your feed make the world seem angrier?','Do we talk to strangers less than we used to?','When does a group chat make friendships stronger?','Can short videos teach you something that sticks?'];
-document.getElementById('inv').innerHTML=INV.map(q=>`<li><span class="q">${esc(q)}</span><span class="soon" style="font-size:13px;color:var(--mut)">In research</span></li>`).join('');
 document.getElementById('allq').innerHTML=T.map(t=>`<h2><i style="background:${t.c}"></i>${esc(t.n)}</h2><ul class="rel" style="list-style:none;margin:0;padding:0">${t.qs.map(q=>q[1]?`<li><a class="q" style="font-size:19px" href="#${q[1]}">${esc(q[0])}</a><span class="tag" style="color:var(--t4)">Read</span></li>`:`<li><span class="q" style="font-size:19px">${esc(q[0])}</span><span style="font-size:13px;color:var(--mut)">Being researched</span></li>`).join('')}</ul>`).join('');
 const H=[
 ['What does scrolling do to your attention?','Short-term dips in memory and focus, the open question of long-term change, and getting back to a task.','scrolling'],
