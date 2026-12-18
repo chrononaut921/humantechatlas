@@ -24,7 +24,7 @@ Pages (route → status):
   - [ ] Get full citation + read in full: "Cleansing the feed" RCT (N=133); read in full: Beyens et al. 2021 results section, the 2026 comparison preprint, McComb et al. 2023
 
 ## Phase 2: ready to show
-- [ ] Rebuild the home page around topic sets (Scrolling first), in the plate style
+- [x] Rebuild the home page around topic sets (Scrolling first), in the plate style
 - [ ] Rebuild the "How we judge evidence" page to match the actual method
 - [x] Decide on a name (Human Tech Atlas, humantechatlas.org)
 - [ ] Have one researcher review two pages

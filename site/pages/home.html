@@ -1,17 +1,12 @@
 <!-- ============ HOME ============ -->
 <section class="view" id="v-home">
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;padding:28px 0 16px}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
-.hero h1{font-size:clamp(44px,7vw,84px);line-height:.92;letter-spacing:-.045em;margin-bottom:16px}
-.lede{color:var(--mut);max-width:34em;margin:0 0 18px}
-.today{align-self:start;background:var(--inv);color:var(--invt);border-radius:22px;padding:20px 22px}
-.today .meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600;margin-bottom:10px}
-.today .q{font-size:clamp(26px,3.4vw,38px);line-height:1.08;margin:0 0 16px}
-.today .rev{background:var(--invt);color:var(--inv);border:0;border-radius:22px;padding:10px 18px;font-weight:600;min-height:44px}
-.today .ans{margin-top:16px;border-top:1px solid color-mix(in srgb,var(--invt) 30%,transparent);padding-top:14px}
-.today .ans p{margin:0 0 10px;max-width:38em}
-.today .ans a{font-weight:600}
+.hero{padding:28px 0 8px}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:.95;letter-spacing:-.04em;margin-bottom:14px}
+.lede{color:var(--mut);max-width:38em;margin:0 0 18px;font-size:18px}
+.setbox{padding:18px 4px 4px}
+.finding{font-family:NR;font-style:italic;font-size:17px;line-height:1.45;margin:2px 0 18px;max-width:36em}
+.finding:last-child{margin-bottom:0}
 .terr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:860px){.terr{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .tile{border:0;border-radius:20px;padding:16px;min-height:200px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
@@ -43,20 +38,35 @@
 </style>
 <div class="wrap">
 <div class="hero">
-<div>
 <h1>How is technology changing us?</h1>
 <p class="lede">An atlas of what research shows, and what it doesn't, about how social media, messaging and AI change the way we think, feel, relate and see the world.</p>
 </div>
-<article class="today" aria-labelledby="today-q">
-<div class="meta"><span>Today's question · <a href="#scroll" style="color:inherit">Scrolling</a></span></div>
-<p class="q" id="today-q">What does scrolling do to your attention?</p>
-<p class="hook"><span class="hn">80%</span><span class="ha">→</span><span class="hn">49%</span></p><p class="hk">After 10 minutes of TikTok, people in a lab study caught far fewer of the moments they had planned to remember. Resting, Twitter and YouTube groups showed no such drop.</p><button class="rev" id="revBtn" aria-expanded="false" aria-controls="revAns">Does it last?</button>
-<div class="ans" id="revAns" hidden>
-<p>Nobody knows yet. That study had 15 people per group and measured one task, minutes later. Heavy, compulsive use goes together with attention problems in surveys, but whether scrolling causes lasting change has not been shown.</p>
-<p><span class="tag" style="color:var(--t1)">Short-term dips: emerging</span> <span class="tag">Long-term change: not established</span></p>
-<a href="#scrolling">Read the full answer →</a>
+
+<div class="sec" style="padding-top:8px">
+<h2>Start with Scrolling</h2>
+<p class="sub">Seven questions, each with the evidence and its limits laid out.</p>
+<div class="plate" role="figure" aria-label="The Scrolling set: seven questions, with three example findings.">
+<div class="ph"><span>Scrolling</span><span>7 questions · sourced throughout</span></div>
+<div class="setbox">
+<p class="kick" style="margin:0 0 4px">Attention</p>
+<div class="big2" style="margin:0 0 6px"><b>80%</b><span>→</span><b>49%</b></div>
+<p class="finding">After 10 minutes of TikTok, people in a lab study caught far fewer of the moments they had planned to remember. Resting, Twitter and YouTube groups showed no such drop.</p>
+<p class="kick" style="margin:0 0 4px">Willpower</p>
+<p class="finding">The most famous test of "willpower is a limited resource" found an effect indistinguishable from zero.</p>
+<p class="kick" style="margin:0 0 4px">Mood</p>
+<p class="finding">Tracking 387 teenagers' real-time mood: only one matched the pattern researchers often assume — better after private use, worse after public browsing.</p>
 </div>
-</article>
+<div class="pf">Three findings from the set, not the full picture — each page has the evidence, and what it doesn't show.</div>
+</div>
+<ul class="rel" style="margin-top:14px">
+<li><a class="q" style="font-size:19px" href="#scrolling">What does scrolling do to your attention?</a><span class="tag" style="color:var(--t4)">Read</span></li>
+<li><a class="q" style="font-size:19px" href="#stop">Why is it so hard to stop?</a><span class="tag" style="color:var(--t4)">Read</span></li>
+<li><a class="q" style="font-size:19px" href="#algorithms">What do the algorithms choose for you?</a><span class="tag" style="color:var(--t4)">Read</span></li>
+<li><a class="q" style="font-size:19px" href="#watch">Does what you watch matter more than how long?</a><span class="tag" style="color:var(--t4)">Read</span></li>
+<li><a class="q" style="font-size:19px" href="#tired">Is it harder to stop when you are tired?</a><span class="tag" style="color:var(--t4)">Read</span></li>
+<li><a class="q" style="font-size:19px" href="#brain">What happens in the brain?</a><span class="tag" style="color:var(--t4)">Read</span></li>
+<li><a class="q" style="font-size:19px" href="#mood">Does scrolling affect your mood?</a><span class="tag" style="color:var(--t4)">Read</span></li>
+</ul>
 </div>
 
 <h2 style="font-size:20px;margin:22px 0 12px">Explore the territory</h2>

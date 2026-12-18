@@ -70,8 +70,6 @@ const S2=[
 const _s2=document.getElementById('studies2');if(_s2)_s2.innerHTML=S2.map(s=>`<tr><td><a href="${s[1]}">${esc(s[0])}</a></td><td>${esc(s[2])}</td><td>${esc(s[3])}</td><td><span class="lab l-em">${esc(s[4])}</span></td></tr>`).join('');
 const _st=document.getElementById('studies');if(_st)_st.innerHTML=S.map(s=>`<tr><td><a href="${s[1]}">${esc(s[0])}</a></td><td>${esc(s[2])}</td><td>${esc(s[3])}</td><td><span class="lab l-em">${esc(s[4])}</span></td></tr>`).join('');
 
-const rb=document.getElementById('revBtn'),ra=document.getElementById('revAns');
-rb.addEventListener('click',()=>{const o=ra.hidden;ra.hidden=!o;rb.setAttribute('aria-expanded',o);rb.textContent=o?'Hide':'Does it last?'});
 const V=['home','scroll','scrolling','stop','algorithms','watch','tired','brain','mood','questions','evidence','help'];
 function route(){let h=location.hash.slice(1)||'home';let v=V.includes(h)?h:null;
  if(!v){const el=document.getElementById(h);if(el&&el.closest('#v-scrolling'))v='scrolling';else if(el&&el.closest('#v-stop'))v='stop';else if(el&&el.closest('#v-algorithms'))v='algorithms';else if(el&&el.closest('#v-watch'))v='watch';else if(el&&el.closest('#v-tired'))v='tired';else if(el&&el.closest('#v-brain'))v='brain';else if(el&&el.closest('#v-mood'))v='mood';else v='home'}
