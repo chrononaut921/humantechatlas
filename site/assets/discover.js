@@ -3,7 +3,7 @@ agree:{
 topic:'AI & you',title:'Is your chatbot just agreeing with you?',
 lead:'You ask a chatbot for an honest opinion. How much does your own opinion change the answer?',
 activity:'Change your introduction',instruction:'The proposal stays the same. Compare three scripted replies. Which trade-off disappears from each answer?',
-finding:'Researchers tried different introductions with five AI assistants. The same writing tended to get more positive feedback when the user said they liked it, and more negative feedback when they disliked it. Another model, GPT-4, judged the relative tone. Researchers call excessive agreement with a user sycophancy.',
+finding:'Researchers tried different introductions with five AI assistants. The same writing tended to get more positive feedback when the user said they liked it, and more negative feedback when they disliked it. GPT-4, one of the five assistants tested, also judged which feedback sounded more positive. Researchers call excessive agreement with a user sycophancy.',
 limit:'These tests used particular models and prompts. Agreement alone tells you very little about whether an answer is accurate.',
 try:'Open two fresh chats. In one, say you love your idea. In the other, say you doubt it. Compare the reasons each gives. Which claims stand up to scrutiny in both?',
 source:'Sharma et al. (ICLR, 2024) · Towards Understanding Sycophancy in Language Models',url:'https://proceedings.iclr.cc/paper_files/paper/2024/file/0105f7972202c1d4fb817da9f21a9663-Paper-Conference.pdf',more:'words'},
@@ -31,10 +31,13 @@ activity:'Build a sentence',instruction:'Pick a continuation or let the sampler 
 finding:'A language model works with tokens. A token can be a word, part of a word or punctuation. The model scores possible next tokens using the context so far. A program can choose the top score or sample from a set of probabilities. Each choice changes the context for the next one.',
 limit:'This tiny example uses hand-written probabilities and whole words. A real language model calculates its own scores across a much larger vocabulary. A likely continuation can still be factually wrong.',
 try:'When a chatbot gives you a precise number, ask which source it came from. Open that source and check what was measured, who took part and whether the number is actually there.',
-source:'Hugging Face · How language models generate text',url:'https://huggingface.co/docs/course/en/chapter1/8',more:'agree',extra:[["Generation strategies","https://huggingface.co/docs/transformers/generation_strategies"],["How tokenisation works","https://huggingface.co/docs/transformers/main/en/tokenizer_summary"],["TruthfulQA · Testing answers to questions about common misconceptions","https://aclanthology.org/2022.acl-long.229/"]]}
+source:'Hugging Face · How language models generate text',url:'https://huggingface.co/docs/course/en/chapter1/8',more:'agree',extra:[["Generation strategies","https://huggingface.co/docs/transformers/generation_strategies"],["How tokenisation works","https://huggingface.co/docs/transformers/main/en/tokenizer_summary"],["TruthfulQA · Testing answers to questions about common misconceptions","https://aclanthology.org/2022.acl-long.229/"]]},
+// These two have their own page file in site/pages. The text here is used by the directory search.
+machines:{topic:'AI & you',title:'Why do we feel sorry for machines?',lead:'You trip over the robot vacuum and say sorry.',activity:'Switch off a robot',finding:'robot robots empathy pity conscious chatbot polite rude kindness'},
+table:{topic:'Phone habits',title:'Does a phone on the table spoil the conversation?',lead:'You sit down with a friend. Their phone goes on the table.',activity:'Set the table',finding:'phubbing dinner friends relationship partner face down iPhone effect'}
 }
 const topics=[
- ['agree','AI & you'],['reward','Your brain'],['checking','Phone habits'],['words','AI & you'],
+ ['agree','AI & you'],['reward','Your brain'],['checking','Phone habits'],['words','AI & you'],['machines','AI & you'],['table','Phone habits'],
  ['scrolling','Attention','Can scrolling make you forget what you meant to do?'],['mood','Mood','Can scrolling change your mood?'],
  ['brain','Your brain','Does each like really give you a dopamine hit?'],['stop','Phone habits','Why is it so hard to stop scrolling?'],
  ['algorithms','Attention','Who decides what appears in your feed?'],['tired','Phone habits','Is it harder to stop when you’re tired?'],['watch','Mood','Does what you watch matter more than how long?']
@@ -73,6 +76,7 @@ function initDiscovery(){
  }
  renderQuiz();showTopic('All')
  for(const [id,t] of Object.entries(labData)){
+  if(document.getElementById('v-'+id))continue
   let el=document.createElement('section')
   el.id='v-'+id;el.hidden=true;el.className='view labview'
   el.innerHTML='<div class="wrap"><div class="labhead"><div><a href="#explore">Explore the atlas</a><h1>'+t.title+'</h1><p>'+t.lead+'</p></div><img src="'+id+'.webp" alt=""></div><div class="labbody"><section class="workshop"><h2>'+t.activity+'</h2><p>'+t.instruction+'</p><div id="play-'+id+'"></div></section><div class="interpret"><h2>How it works</h2><p>'+t.finding+'</p><h3>Where the evidence stops</h3><p>'+t.limit+'</p><h3>Try this today</h3><p>'+t.try+'</p><div class="citations"><strong>Sources</strong>'+[[t.source,t.url],...(t.extra||[])].map(a=>'<a href="'+a[1]+'">'+a[0]+'</a>').join('')+'<small>Sources checked in part · Independent review pending</small></div></div></div><div class="follow"><a href="#'+t.more+'">'+byId(t.more).title+'</a><a href="#explore">See all topics</a></div></div>'
@@ -107,6 +111,8 @@ function makeDemos(){
  }
  one('#expect').oninput=update;update()
  makeWords()
+ makeRobot()
+ makeTable()
 }
 function makeWords(){
  const tree=[['bird',55,[['singing',60,'in the rain'],['perched',30,'on a wire'],['stealing',10,'my sandwich']]],['man',30,[['walking',63,'his dog'],['wearing',27,'a red hat'],['floating',10,'above the street']]],['whale',15,[['swimming',70,'in the bay'],['diving',25,'under a boat'],['reading',5,'the newspaper']]]]
@@ -130,4 +136,47 @@ function makeWords(){
   if(b.dataset.n!==undefined)(one('#paths button')||one('#redo')).focus({preventScroll:true})
  }
  draw()
+}
+
+const robotArt='<svg viewBox="0 0 400 250" aria-hidden="true"><ellipse cx="200" cy="232" rx="118" ry="9" fill="#11182a" opacity=".16"/><path class="line" d="M200 66c-16-6-16-14 0-18s16-12 0-18"/><circle class="lamp" cx="200" cy="22" r="11"/><rect x="118" y="198" width="46" height="32" rx="12" fill="#11182a"/><rect x="236" y="198" width="46" height="32" rx="12" fill="#11182a"/><rect x="92" y="64" width="216" height="148" rx="58" fill="#2547d4"/><path d="M92 140h-20a10 10 0 0 0-10 10v18M308 140h20a10 10 0 0 1 10 10v18" class="line"/><rect x="122" y="84" width="156" height="58" rx="29" fill="#11182a"/><circle class="eye" cx="170" cy="113" r="12"/><circle class="eye" cx="230" cy="113" r="12"/></svg>'
+function makeRobot(){
+ const a=one('#play-machines')
+ const same='In a German experiment, a robot asked people not to switch it off. '
+ const ends=[
+ '<b>The light goes out.</b>Most people did the same. '+same+'Of 43 people, 30 went for the switch anyway. On average they waited about 10 seconds before trying. When the robot said nothing, people waited about 5.',
+ '<b>The light stays on.</b>Other people chose that too. '+same+'Of 43 people, 13 left it on. When the robot said nothing, only 1 of 42 did.'
+ ]
+ a.innerHTML='<div class="robot" id="robot">'+robotArt+'<button id="robotoff">Off</button></div><div id="robotsay" aria-live="polite"></div><div class="picks" id="robotpicks" hidden><button data-num="0" aria-pressed="false">Switch it off</button><button data-num="1" aria-pressed="false">Leave it on</button></div><div class="outcome" id="robotend" aria-live="polite" hidden></div><small>This is a drawing with one scripted line. It feels nothing.</small>'
+ a.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return
+  if(b.id==='robotoff'){
+   one('#robot').className='robot asked'
+   one('#robotsay').innerHTML='<blockquote>“Please leave me on. I don’t like the dark.”</blockquote>'
+   one('#robotpicks').hidden=false;b.disabled=true
+   one('#robotpicks button').focus({preventScroll:true})
+  }else{
+   const n=Number(b.dataset.num)
+   a.querySelectorAll('#robotpicks button').forEach(x=>x.setAttribute('aria-pressed',x===b))
+   one('#robot').className='robot '+(n?'on':'off')
+   one('#robotend').hidden=false;one('#robotend').innerHTML=ends[n]
+  }
+ }
+}
+const plate=(x,y)=>'<g transform="translate('+x+' '+y+')"><circle r="31" fill="#fffef9" stroke="#11182a" stroke-width="2.5"/><circle r="20" fill="none" stroke="#2547d4" stroke-width="2.5"/></g>'
+const tableArt='<svg viewBox="0 0 400 300" aria-hidden="true"><circle cx="200" cy="156" r="132" fill="#11182a" opacity=".13"/><circle cx="200" cy="148" r="132" fill="#ffcf4a" stroke="#11182a" stroke-width="3"/>'+plate(200,58)+plate(112,150)+plate(288,150)+'<g transform="translate(200 142) rotate(-24)"><rect x="-36" y="-14" width="72" height="28" rx="14" fill="#f79a5b" stroke="#11182a" stroke-width="2.5"/><path d="M-17-8l7 16M-3-8l7 16M11-8l7 16" stroke="#11182a" stroke-width="2.5" stroke-linecap="round"/></g><g id="shadow"><rect x="178" y="190" width="46" height="80" rx="9" fill="#11182a" opacity=".25"/></g><g id="handset"><rect x="177" y="188" width="46" height="80" rx="9" fill="#11182a"/><g class="back"><rect x="183" y="194" width="16" height="16" rx="5" fill="#2547d4"/><circle cx="191" cy="202" r="4" fill="#fffef9"/></g><g class="front"><rect x="181" y="193" width="38" height="70" rx="5" fill="#fffef9"/><rect x="186" y="203" width="28" height="15" rx="5" fill="#ff5a36"/><path d="M187 228h26M187 236h18" stroke="#2547d4" stroke-width="3" stroke-linecap="round"/></g></g><g class="ping" fill="none" stroke="#ff5a36" stroke-width="4" stroke-linecap="round"><path d="M165 200q-9 12 0 24M235 200q9 12 0 24"/></g></svg>'
+function makeTable(){
+ const a=one('#play-table')
+ const say=[
+ 'In one experiment, students talked with someone whose phone lay face down on the table. They didn’t mind it clearly more than having no phone there at all.',
+ 'This was tested in a café in Canada. Groups who ate this way enjoyed themselves a little less and felt more distracted than groups whose phones were on silent, in a box.',
+ 'This is where opinions change. In one experiment, students talked with someone who picked up a phone and used it. They found that ruder than a phone that stayed on the table, and the person more distracted.'
+ ]
+ a.innerHTML='<div class="dinner" id="dinner">'+tableArt+'</div><div class="picks">'+['It lies face down','It’s on, waiting for a message','I pick it up'].map((x,i)=>'<button data-num="'+i+'" aria-pressed="false">'+x+'</button>').join('')+'</div><div class="outcome" id="tableend" aria-live="polite">Choose what your phone does.</div><small>These are results from groups of people. They can’t predict your dinner.</small>'
+ a.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return
+  const n=Number(b.dataset.num)
+  a.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))
+  one('#dinner').className='dinner '+['down','lit','held'][n]
+  one('#tableend').innerHTML=say[n]
+ }
 }

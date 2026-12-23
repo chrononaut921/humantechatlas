@@ -32,8 +32,10 @@ def offline_page(html):
     html = html.replace('<script src="discover.js"></script>', inline)
     html = re.sub(r"""src="'\+([\w.]+)\+'\.webp""" + '"',
                   lambda m: """src="'+offlineImages[""" + m[1] + """ + '.webp']+'\"""", html)
+    # Page files may name an illustration directly.
+    html = re.sub(r'src="([\w.-]+\.webp)"', lambda m: 'src="' + images[m[1]] + '"', html)
     html = html.replace("""src="m'+i+'.png""", """src="'+offlineImages['m'+i+'.png']+'""")
-    if re.search(r'<(?:script[^>]* src|link[^>]* href)=|url\(fonts/|<img[^>]*src="(?!\x27\+offlineImages)', html):
+    if re.search(r'<(?:script[^>]* src|link[^>]* href)=|url\(fonts/|<img[^>]*src="(?!\x27\+offlineImages|data:)', html):
         raise ValueError('Unresolved resource in offline output')
     return html
 

@@ -32,6 +32,11 @@ Pages (route → status):
 - [ ] Publish publicly (quiet launch)
 
 ## Phase 3: next topic set
+- [x] `machines`: Why do we feel sorry for machines? (23 Dec 2026, own page file, interactive)
+- [x] `table`: Does a phone on the table spoil the conversation? (23 Dec 2026, own page file, interactive)
+  - [ ] Read in full: Heyman & Human 2024, Misra et al. 2014, Hämpke et al. 2026, currently summaries only
+- [x] Corrections to eight live pages after an independent check (23 Dec 2026)
+- [ ] Check the folded "Go deeper" sections and three of the four home quiz answers
 - [ ] AI chatbots (topic list in the claude.ai Sheet "Topics by life stage")
 
 ## Parked
