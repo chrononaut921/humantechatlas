@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Human Tech Atlas</title>
-<meta name="claude:search" content="A prototype of a free public atlas about how social media, AI chatbots and messaging change the way people think, feel, relate and see the world. Visitors browse six colour-coded territories of questions, starting with a fully researched seven-page set on scrolling, with evidence labels that separate cause from correlation. Bold colour blocks, large grotesque headings and italic serif questions, like an editorial science explainer.">
+<meta name="description" content="Explore everyday questions about AI, attention, your brain and phone habits through interactive examples and research."><meta name="robots" content="noindex">
 <style>
 @font-face{font-family:SG;src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:SG;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -37,12 +37,11 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 .nav{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:700px){.nav .hide-s{display:none}.brand{font-size:15px;white-space:nowrap}.nav .pill{font-size:13px;padding:4px 10px}}
 .show-s{display:none}@media(max-width:700px){.show-s{display:inline}}
-.draft{background:var(--t3);color:#1A1916;font-size:13px;text-align:center;padding:6px 12px}
+.beta-label{font:600 .79rem/1.1 IN,system-ui,sans-serif;letter-spacing:0;padding:5px 8px;background:var(--t3);color:#1a1916;border-radius:4px;white-space:nowrap} .top .brand{gap:9px} @media(max-width:410px){.top .brand{font-size:1.04rem;gap:6px}.beta-label{padding:4px 5px;font-size:.75rem}} @media(max-width:360px){.top .brand{font-size:.96rem}.top .brand i{width:20px;height:20px}.top .wrap{padding-inline:12px}} .src a{overflow-wrap:anywhere} .src .why{font-size:.875rem} .view details.more summary:after{content:"+" / ""}.view details.more[open] summary:after{content:"−" / ""}
 </style>
-<div class="draft">Prototype · findings are drafts and not yet expert-reviewed · no tracking, no cookies</div>
 <header class="top"><div class="wrap">
-<a class="brand" href="#home">Human Tech Atlas</a>
-<nav class="nav" aria-label="Main"><a class="pill hide-s" href="#questions">All questions</a><a class="pill hide-s" href="#help">What can I do?</a><a class="pill" href="#evidence"><span class="hide-s">How we judge evidence</span><span class="show-s">Evidence</span></a></nav>
+<a class="brand" href="#home"><i aria-hidden="true"></i>Human Tech Atlas <span class="beta-label">Public beta</span></a>
+<nav class="nav" aria-label="Main" id="mainnav"><a href="#explore">Explore</a><a href="#questions">All questions</a><a href="#help">What can I do?</a><a href="#evidence">Our evidence</a></nav>
+<button class="navtoggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
 </div></header>
-
 <main>

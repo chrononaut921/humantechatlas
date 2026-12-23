@@ -1,7 +1,8 @@
 
 </main>
+<link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="discover.css"><script src="discover.js"></script>
 
-<footer style="border-top:1px solid var(--line);padding:22px 0 30px;font-size:14px;color:var(--mut)"><div class="wrap">Human Tech Atlas · Prototype · <a href="#evidence">How we judge evidence</a> · No tracking</div></footer>
+<footer style="border-top:1px solid var(--line);padding:22px 0 30px;font-size:14px;color:var(--mut)"><div class="wrap">Human Tech Atlas · Public beta · <a href="#evidence">How we judge evidence</a> · Independent review pending</div></footer>
 
 <script>
 {
@@ -14,68 +15,100 @@ const T=[
  {n:'Your choices',c:'var(--t6)',fg:'#F2EDE3',qs:[['Why is it so hard to stop scrolling?','stop'],['Do school phone bans work?'],['What happens when people take a break?']]}
 ];
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const qli=q=>q[1]?`<li><a class="q" href="#${q[1]}">${esc(q[0])}</a><span class="tag" style="color:var(--t4)">Read</span></li>`:`<li><span class="q">${esc(q[0])}</span><span class="soon">Being researched</span></li>`;
-const terr=document.getElementById('terr');let open=-1;
-function drawT(){
- const cols=matchMedia('(max-width:860px)').matches?2:3;let h='';
- T.forEach((t,i)=>{
-  const lead=t.qs[0];const done=!!lead[1];
-  const bg=done?t.c:'var(--card)',fg=done?t.fg:'var(--ink)',bd=done?'none':`1.5px dashed ${t.c}`;
-  const leadTag=done?`<span class="tag" style="border-color:currentColor">Read →</span>`:`<span class="tag" style="border-color:${t.c};color:var(--mut)">In research</span>`;
-  h+=`<button class="tile" style="background:${bg};color:${fg};border:${bd}" aria-expanded="${open===i}" aria-controls="panel" data-i="${i}"><span class="n">${esc(t.n)}</span><div style="display:flex;flex-direction:column;gap:8px"><span class="q">${esc(lead[0])}</span>${leadTag}</div></button>`;
-  const rowEnd=(i%cols===cols-1)||i===T.length-1;
-  if(open>=0&&rowEnd&&Math.floor(open/cols)===Math.floor(i/cols)){const o=T[open];h+=`<div class="panel" id="panel"><h3>${esc(o.n)}</h3><ul>${o.qs.map(qli).join('')}</ul><p style="margin:10px 0 0"><a href="#questions" style="font-weight:600">All questions in ${esc(o.n)} →</a></p></div>`}
- });
- terr.innerHTML=h;
-}
-terr.addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;const i=+b.dataset.i;open=open===i?-1:i;drawT();const p=document.getElementById('panel');if(p)p.scrollIntoView({block:'nearest',behavior:'smooth'})});
-addEventListener('resize',drawT);drawT();
-document.getElementById('allq').innerHTML=T.map(t=>`<h2><i style="background:${t.c}"></i>${esc(t.n)}</h2><ul class="rel" style="list-style:none;margin:0;padding:0">${t.qs.map(q=>q[1]?`<li><a class="q" style="font-size:19px" href="#${q[1]}">${esc(q[0])}</a><span class="tag" style="color:var(--t4)">Read</span></li>`:`<li><span class="q" style="font-size:19px">${esc(q[0])}</span><span style="font-size:13px;color:var(--mut)">Being researched</span></li>`).join('')}</ul>`).join('');
 const H=[
 ['What does scrolling do to your attention?','Short-term dips in memory and focus, the open question of long-term change, and getting back to a task.','scrolling'],
-['Why is it so hard to stop?','No natural end, unpredictable rewards, habit, and underestimating ourselves.','stop'],
+['Why is it so hard to stop?','Autoplay, ranked feeds and the role of habit.','stop'],
 ['What do the algorithms choose for you?','How feeds rank content, what they optimise for, and what experiments with platforms have found.','algorithms'],
 ['Does what you watch matter more than how long?','Passive and active use, comparison, outrage, and learning from short videos.','watch'],
-['Is it harder to stop when you are tired?','Late-night scrolling, sleep, and why the popular idea that willpower runs out has not held up.','tired'],
-['What happens in the brain?','Dopamine, reward and the frontal cortex: what brain studies can show, and what popular claims go beyond.','brain'],
+['Is it harder to stop when you are tired?','Late-night scrolling, sleep, and why studies of mental effort disagree.','tired'],
+['What happens in the brain?','What brain scans can tell us about likes, dopamine and development.','brain'],
 ['Does scrolling affect your mood?','Boredom, comparison, wellbeing, and why results differ between people.','mood']];
-const hl=h=>h[2]?`<li class="open"><a class="q" href="#${h[2]}">${esc(h[0])}</a><p>${esc(h[1])}</p><span class="st">Read →</span></li>`:`<li><span class="q">${esc(h[0])}</span><p>${esc(h[1])}</p><span class="st" style="color:var(--mut)">Being researched</span></li>`;
+const hl=h=>h[2]?`<li class="open"><a class="q" href="#${h[2]}">${esc(h[0])}</a><p>${esc(h[1])}</p><span class="st">Read</span></li>`:`<li><span class="q">${esc(h[0])}</span><p>${esc(h[1])}</p><span class="st" style="color:var(--mut)">Being researched</span></li>`;
 document.getElementById('hub').innerHTML=H.map(hl).join('');
-const rq=me=>H.filter(h=>h[2]!==me).map(h=>h[2]?`<li><a class="q" style="font-size:19px" href="#${h[2]}">${esc(h[0])}</a><span class="tag" style="color:var(--t4)">Read</span></li>`:`<li><span class="q" style="font-size:19px">${esc(h[0])}</span><span style="color:var(--mut);font-size:13px">Being researched</span></li>`).join('')+'<li><a href="#scroll" style="font-weight:600">All scrolling questions →</a></li>';
+const rq=me=>H.filter(h=>h[2]!==me).map(h=>h[2]?`<li><a class="q" style="font-size:19px" href="#${h[2]}">${esc(h[0])}</a><span class="tag" style="color:var(--t4)">Read</span></li>`:`<li><span class="q" style="font-size:19px">${esc(h[0])}</span><span style="color:var(--mut);font-size:13px">Being researched</span></li>`).join('')+'<li><a href="#scroll" style="font-weight:600">All scrolling questions</a></li>';
 document.getElementById('relq').innerHTML=rq('scrolling');document.getElementById('relq2').innerHTML=rq('stop');document.getElementById('relq3').innerHTML=rq('algorithms');document.getElementById('relq4').innerHTML=rq('watch');document.getElementById('relq5').innerHTML=rq('tired');document.getElementById('relq6').innerHTML=rq('brain');document.getElementById('relq7').innerHTML=rq('mood');
-const S=[
-['Nguyen et al. 2025','https://doi.org/10.1037/bul0000498','Meta-analysis of 71 studies: short-video use linked with poorer attention and self-control, more so for compulsive use','Link','Emerging'],
-['Chiossi et al. 2023','https://doi.org/10.1145/3544548.3580778','Lab, 60 adults: 10 minutes of own TikTok feed: planned actions caught fell from about 80% to 49%; no significant drop after rest, Twitter or YouTube','Cause, short-term','Emerging'],
-['Luo et al. 2025','https://doi.org/10.3390/bs15081070','Lab, 72 students: 30 minutes of short videos removed the benefit of preparing for a task switch','Cause, short-term','Emerging'],
-['Li et al. 2025','https://doi.org/10.1038/s41539-025-00378-3','Lab, 113 people: random short videos impaired memory for a following film; personalised videos did not','Cause, short-term','Emerging'],
-['Mahakud & Thapliyal 2026','https://doi.org/10.1177/09727531261424994','Lab, 48 adults: multi-clip "sludge" impaired sustained attention; ordinary short videos did not differ from none','Cause, short-term','Emerging'],
-['Lin et al. 2024','https://doi.org/10.1145/3613905.3651018','18-day field study, 41 people: changing viewing time mostly did not change sustained attention (summary only read so far)','Cause, field','Emerging, draft'],
-['Schaffner et al. 2025','https://doi.org/10.1145/3710928','Field, 76 Netflix users: autoplay off, sessions about 18 minutes shorter','Cause','Emerging'],
-['Alin et al. 2026','https://doi.org/10.1145/3772318.3791716','Lab, 48 young adults: autoplay off or added friction, fewer videos watched, less enjoyment','Cause, short-term','Emerging'],
-['Jiang et al. 2025','https://doi.org/10.3390/bs15070930','Lab, 56 students: time misjudged after both short videos and reading, with no clear difference','Cause, short-term','Emerging'],
-['Ra et al. 2018','https://doi.org/10.1001/jama.2018.8931','2-year cohort, 2,587 teens: frequent digital media use linked to later self-reported ADHD symptoms','Link over time','Emerging'],
-['Leroy 2009','https://doi.org/10.1016/j.obhdp.2009.04.002','Two lab experiments: unfinished tasks leave "attention residue" that hurts the next task (work tasks, not phones)','Cause, short-term','Emerging'],
-['Mark (interview, 2006)','https://news.gallup.com/businessjournal/23146/too-many-interruptions-work.aspx','Observation of 36 office workers: interrupted work resumed after about 23 minutes, often with other tasks in between','Description','Small, pre-smartphone'],
-['Lillard & Peterson 2011','https://doi.org/10.1542/peds.2010-1919','Lab, 60 four-year-olds: 9 minutes of a fast-paced cartoon impaired executive function right after (TV)','Cause, short-term','Emerging']];
-const S2=[
-['Allcott, Gentzkow & Song 2022','https://doi.org/10.1257/aer.20210867','Randomised field experiment, 1,933 US adults, 3 months: a limit tool cut use about 16%; paid reduction still showed 6 weeks later; model estimate: about a third of use from self-control problems','Cause','Moderately supported'],
-['Schaffner et al. 2025','https://doi.org/10.1145/3710928','Field, 76 Netflix users: autoplay off, sessions about 18 minutes shorter','Cause','Emerging'],
-['Alin et al. 2026','https://doi.org/10.1145/3772318.3791716','Lab, 48 young adults: autoplay off or added friction, fewer videos watched, less enjoyment','Cause, short-term','Emerging'],
-['Rixen et al. 2023','https://doi.org/10.1145/3604275','Field, 46 people, one week: most reasons to stop scrolling came from surroundings, not the app','Description','Emerging'],
-['Lindström et al. 2021','https://doi.org/10.1038/s41467-020-19607-x','Over a million posts, 4,000+ people, plus online experiment (176): posting follows reward learning','Modelling, cause for posting','Emerging'],
-['Anderson & Wood 2023','https://dornsife.usc.edu/wendy-wood/wp-content/uploads/sites/183/2024/01/Anderson.Wood_.Motiv_.Sci_.2023.pdf','Instagram and Facebook data: frequent posters kept posting regardless of likes','Link','Emerging'],
-['Grüning et al. 2023','https://doi.org/10.1073/pnas.2213114120','Pause app, 280 users over 6 weeks: app openings down 57%; no control group, co-author built the app; plus online experiment (500)','Link (field), cause (online)','Emerging'],
-['Maza et al. 2023','https://doi.org/10.1001/jamapediatrics.2022.4924','3-year brain-scan study, 169 teens: habitual checking linked to differently developing responses to social feedback','Link','Emerging']];
-const _s2=document.getElementById('studies2');if(_s2)_s2.innerHTML=S2.map(s=>`<tr><td><a href="${s[1]}">${esc(s[0])}</a></td><td>${esc(s[2])}</td><td>${esc(s[3])}</td><td><span class="lab l-em">${esc(s[4])}</span></td></tr>`).join('');
-const _st=document.getElementById('studies');if(_st)_st.innerHTML=S.map(s=>`<tr><td><a href="${s[1]}">${esc(s[0])}</a></td><td>${esc(s[2])}</td><td>${esc(s[3])}</td><td><span class="lab l-em">${esc(s[4])}</span></td></tr>`).join('');
+const extra=[["AI and social media", ["Can you still tell what's real in your feed?", "What happens when influencers aren't people?", "What changes when a chatbot sits in your friends list?"]], ["Robots", ["What do care robots change for people living alone?", "Why do we feel empathy for machines?"]]];
+const $=s=>document.querySelector(s)
+const menu=$('.navtoggle')
+function flip(on){menu.setAttribute('aria-expanded',on);$('.nav').classList.toggle('expanded',on);menu.textContent=on?'Close':'Menu'}
+menu.onclick=()=>flip(menu.getAttribute('aria-expanded')!=='true')
+document.addEventListener('keydown',e=>{if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){flip(false);menu.focus()}})
+$('.top').addEventListener('click',e=>{if(e.target.closest('a'))flip(false)})
+$('#graphs').innerHTML=[80,49].map((n,j)=>'<div><div class="digits"><b>'+n+'%</b><span>'+(j?'After':'Before')+'</span></div><div class="matrix" aria-hidden="true">'+Array.from({length:100},(_,i)=>'<i class="'+(i<n?'lit':'')+'"></i>').join('')+'</div></div>').join('')
 
-const V=['home','scroll','scrolling','stop','algorithms','watch','tired','brain','mood','questions','evidence','help'];
-function route(){let h=location.hash.slice(1)||'home';let v=V.includes(h)?h:null;
- if(!v){const el=document.getElementById(h);if(el&&el.closest('#v-scrolling'))v='scrolling';else if(el&&el.closest('#v-stop'))v='stop';else if(el&&el.closest('#v-algorithms'))v='algorithms';else if(el&&el.closest('#v-watch'))v='watch';else if(el&&el.closest('#v-tired'))v='tired';else if(el&&el.closest('#v-brain'))v='brain';else if(el&&el.closest('#v-mood'))v='mood';else v='home'}
- V.forEach(x=>document.getElementById('v-'+x).hidden=x!==v);
- if(V.includes(h))scrollTo(0,0);else{const el=document.getElementById(h);if(el)el.scrollIntoView()}}
-addEventListener('hashchange',route);route();
+const names=['Attention memory TikTok','Habits autoplay addiction notifications infinite','Algorithms social media','Content watch time','Fatigue sleep','The brain dopamine','Mood wellbeing']
+const rows=arr=>arr.map(h=>{let i=H.indexOf(h);return '<a class="entry" href="#'+h[2]+'"><span class="icon icon'+i+'" aria-hidden="true"><img src="m'+i+'.png" alt=""></span><span class="question">'+esc(i===1?'Why is it so hard to stop scrolling?':h[0])+'</span></a>'}).join('')
+initDiscovery()
+const next=T.map(t=>[t.n,t.qs.filter(q=>!q[1]).map(q=>q[0])]).concat(extra)
+const search=$('#searchBox')
+let future=false
+function directory(){
+ const normalise=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9€]+/g,' ').trim(); const key=normalise(search.value)
+ const ready=H.filter((h,i)=>normalise([h[0],byId(h[2]).title,names[i],h[1],'scrolling'].join(' ')).includes(key))
+ const live=Object.entries(labData).filter(([id,t])=>normalise([t.title,t.topic,t.lead,t.finding,t.activity,id,'interactive',id==='checking'?'notifications unlocks alerts':''].join(' ')).includes(key))
+ const upcoming=next.map(([n,qs])=>[n,qs.filter(q=>normalise(q+' '+n).includes(key))]).filter(t=>t[1].length)
+ const m=upcoming.reduce((a,t)=>a+t[1].length,0)
+ $('#readyB').textContent='Read now ('+(ready.length+live.length)+')';$('#laterB').textContent='Planned ('+m+')'
+ $('#readyB').setAttribute('aria-pressed',!future);$('#laterB').setAttribute('aria-pressed',future)
+ $('#notice').textContent=(future?m:ready.length+live.length)?future?'These are ideas for future articles.':'Public beta · Independent review pending.':'No matches in this list. Try the other tab or a different search.'
+ $('#allq').innerHTML=future?upcoming.map(([n,qs])=>'<section><h2>'+esc(n)+'</h2>'+qs.map(q=>'<p>'+esc(q)+'</p>').join('')+'</section>').join(''):live.map(([id,t])=>'<a class="entry" href="#'+id+'"><img class="mini" src="'+id+'.webp" alt=""><span class="question">'+esc(t.title)+'</span></a>').join('')+rows(ready)
 }
-</script>
-</body>
-</html>
+search.oninput=directory
+$('#readyB').onclick=()=>location.hash='questions'
+$('#laterB').onclick=()=>location.hash='research'
+for(let h of H){
+ const view=$('#v-'+h[2]),story=view.querySelector('.story')
+ const steps=[...story.children].filter(e=>e.classList.contains('st'))
+ const toc=document.createElement('nav');toc.className='contents';toc.setAttribute('aria-label','In this article')
+ const links=[]
+ for(let [i,part] of steps.entries()){
+  if(!part.id)part.id='part-'+h[2]+'-'+i
+  let label=part.querySelector('.kick')?.textContent
+  if(!label)continue
+  if(label==='The surprise')label='Research findings'
+  if(label==='Go deeper')label='Further reading'
+  if(i<2||/try|further|research findings/i.test(label))links.push([label,part.id])
+ }
+ const ref=[...story.querySelectorAll('details')].find(x=>x.querySelector('summary').textContent.includes('research this page'))
+ if(ref){ref.id='sources-'+h[2];links.push(['Sources',ref.id])}
+ toc.innerHTML=links.map(x=>'<a href="#'+x[1]+'">'+esc(x[0])+'</a>').join('')
+ story.parentElement.classList.add('reader')
+ story.before(toc)
+ const intro=view.querySelector('.band .wrap')
+ intro.append(story.querySelector('.scene'))
+ let note=document.createElement('div');note.className='review';note.textContent='Public beta · Independent review pending'; intro.append(note)
+ const companion={scrolling:'checking',brain:'reward',stop:'checking',algorithms:'words',watch:'agree',mood:'reward',tired:'checking'}[h[2]]
+ const cross=document.createElement('a');cross.className='crosslink';cross.href='#'+companion
+ cross.innerHTML='<img src="'+companion+'.webp" alt=""><span><small>Interactive</small>'+labData[companion].title+'</span>'
+ steps[0].after(cross)
+}
+const V=[...Object.keys(labData),'home','scroll','scrolling','stop','algorithms','watch','tired','brain','mood','questions','evidence','help'];
+let fromTile=null
+document.addEventListener('click',e=>{
+ const tile=e.target.closest('.printlink')
+ if(tile)fromTile=tile.id
+ if(e.target.closest('.brand'))fromTile=null
+})
+function route(){
+ const h=location.hash.slice(1)||'home',el=document.getElementById(h)
+ const v=h==='research'?'questions':V.includes(h)?h:el?.closest('.view')?.id.slice(2)||'home'
+ V.forEach(x=>document.getElementById('v-'+x).hidden=x!==v)
+ if(v==='questions'){future=h==='research';directory()}
+ const active=$('#v-'+v)
+ document.title=v==='home'?'Human Tech Atlas':active.querySelector('h1').textContent+' | Human Tech Atlas'
+ if(v==='home'&&fromTile&&document.getElementById(fromTile)&&['home','explore'].includes(h)){
+ const tile=document.getElementById(fromTile)
+ tile.scrollIntoView({block:'center'})
+ tile.focus({preventScroll:true});fromTile=null
+ }else if(el&&active.contains(el)&&!V.includes(h)){
+ if(el.tagName==='DETAILS')el.open=true
+ el.scrollIntoView({block:'start'})
+ }else scrollTo(0,0)
+}
+addEventListener('hashchange',route);route();
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[href^="#"]')
+ if(link&&link.hash===location.hash){event.preventDefault();route()}
+})
+}
+</script></body></html>
