@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the Cloudflare Pages directory and a self-contained offline copy."""
 import base64
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -40,6 +41,12 @@ def offline_page(html):
     return html
 
 
+def versioned(text, version):
+    # A new version number per release, so caches never serve an old or missing file.
+    text = re.sub(r'(src="[^"<>]*\.(?:webp|png))"', r'\1?v=' + version + '"', text)
+    return re.sub(r'((?:src|href)="(?:atlas|discover)\.(?:css|js))"', r'\1?v=' + version + '"', text)
+
+
 def main():
     order = [s.strip() for s in (PAGES / 'ORDER').read_text().splitlines() if s.strip()]
     if len(set(order)) != len(order):
@@ -52,7 +59,14 @@ def main():
     for asset in ASSETS.iterdir():
         if asset.is_file() and asset.suffix in {'.webp', '.png', '.js', '.css'}:
             shutil.copyfile(asset, DIST / asset.name)
-    (DIST / 'index.html').write_text(html, encoding='utf-8')
+    digest = hashlib.sha256(html.encode('utf-8'))
+    for asset in sorted(ASSETS.iterdir()):
+        if asset.is_file() and not asset.name.startswith('.'):
+            digest.update(asset.read_bytes())
+    version = digest.hexdigest()[:8]
+    script = (ASSETS / 'discover.js').read_text(encoding='utf-8')
+    (DIST / 'discover.js').write_text(versioned(script, version), encoding='utf-8')
+    (DIST / 'index.html').write_text(versioned(html, version), encoding='utf-8')
     (DIST / 'Human Tech Atlas.html').write_text(offline, encoding='utf-8')
     print(f'Built {len(order)} page sections plus interactive views, web and offline.')
 
