@@ -33,6 +33,7 @@ Pages (route → status):
 
 ## Phase 3: next topic set
 - [x] `machines`: Why do we feel sorry for machines? (23 Dec 2026, own page file, interactive)
+- [x] `thinking`: Is AI helping you think, or thinking for you? (24 Dec 2026, first page with source labels)
 - [x] `table`: Does a phone on the table spoil the conversation? (23 Dec 2026, own page file, interactive)
   - [ ] Read in full: Heyman & Human 2024, Misra et al. 2014, Hämpke et al. 2026, currently summaries only
 - [x] Corrections to eight live pages after an independent check (23 Dec 2026)

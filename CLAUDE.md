@@ -6,6 +6,8 @@ A free public website explaining what research shows about how technology (socia
 
 1. **Integrity is the product.** A wrong or overstated claim is worse than a missing page.
 2. **Pages rest on reviews** (meta-analyses, systematic reviews, consensus reports) that have been **read in full**. Single studies appear only as examples ("one experiment found…"), never as the basis for a claim.
+   - **Sources beyond peer review are allowed, with a visible label.** Preprints get `<span class="tag">Not yet peer reviewed</span>`. Studies that a technology company did, paid for or took part in get `<span class="tag">Company research</span>`. For every source ask: who paid, can others check it, has anyone repeated it? A headline claim needs at least one independent source.
+   - **Advertisements, headlines and social media posts are never evidence.** They can open a page as something the reader recognises.
 3. **Never publish from an abstract alone.** In a draft, mark it visibly ("abstract read"). Before a page leaves draft, read it in full or remove it. For paywalled papers, ask the authors or leave them out.
 4. **Cause = randomised experiment**, and only for what it measured, over the time it lasted. Surveys show links. Untested mechanisms are labelled "proposed".
 5. **A null result is "no clear difference"**, never "the same" or "just as much".

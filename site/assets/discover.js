@@ -6,7 +6,7 @@ activity:'Change your introduction',instruction:'The proposal stays the same. Co
 finding:'Researchers tried different introductions with five AI assistants. The same writing tended to get more positive feedback when the user said they liked it, and more negative feedback when they disliked it. GPT-4, one of the five assistants tested, also judged which feedback sounded more positive. Researchers call excessive agreement with a user sycophancy.',
 limit:'These tests used particular models and prompts. Agreement alone tells you very little about whether an answer is accurate.',
 try:'Open two fresh chats. In one, say you love your idea. In the other, say you doubt it. Compare the reasons each gives. Which claims stand up to scrutiny in both?',
-source:'Sharma et al. (ICLR, 2024) · Towards Understanding Sycophancy in Language Models',url:'https://proceedings.iclr.cc/paper_files/paper/2024/file/0105f7972202c1d4fb817da9f21a9663-Paper-Conference.pdf',more:'words'},
+source:'Sharma et al. (ICLR, 2024) · Towards Understanding Sycophancy in Language Models',url:'https://proceedings.iclr.cc/paper_files/paper/2024/file/0105f7972202c1d4fb817da9f21a9663-Paper-Conference.pdf',tag:'Company research',more:'words'},
 reward:{
 topic:'Your brain',title:'Why can the same reward feel different?',
 lead:'Imagine finding €5 in an envelope. Now imagine someone promised you €10 first.',
@@ -31,13 +31,14 @@ activity:'Build a sentence',instruction:'Pick a continuation or let the sampler 
 finding:'A language model works with tokens. A token can be a word, part of a word or punctuation. The model scores possible next tokens using the context so far. A program can choose the top score or sample from a set of probabilities. Each choice changes the context for the next one.',
 limit:'This tiny example uses hand-written probabilities and whole words. A real language model calculates its own scores across a much larger vocabulary. A likely continuation can still be factually wrong.',
 try:'When a chatbot gives you a precise number, ask which source it came from. Open that source and check what was measured, who took part and whether the number is actually there.',
-source:'Hugging Face · How language models generate text',url:'https://huggingface.co/docs/course/en/chapter1/8',more:'agree',extra:[["Generation strategies","https://huggingface.co/docs/transformers/generation_strategies"],["How tokenisation works","https://huggingface.co/docs/transformers/main/en/tokenizer_summary"],["TruthfulQA · Testing answers to questions about common misconceptions","https://aclanthology.org/2022.acl-long.229/"]]},
-// These two have their own page file in site/pages. The text here is used by the directory search.
+source:'Hugging Face · How language models generate text',url:'https://huggingface.co/docs/course/en/chapter1/8',more:'agree',extra:[["Generation strategies","https://huggingface.co/docs/transformers/generation_strategies"],["How tokenisation works","https://huggingface.co/docs/transformers/main/en/tokenizer_summary"],["TruthfulQA · Testing answers to questions about common misconceptions","https://aclanthology.org/2022.acl-long.229/","Company research"]]},
+// These have their own page file in site/pages. The text here is used by the directory search.
 machines:{topic:'AI & you',title:'Why do we feel sorry for machines?',lead:'You trip over the robot vacuum and say sorry.',activity:'Switch off a robot',finding:'robot robots empathy pity conscious chatbot polite rude kindness'},
-table:{topic:'Phone habits',title:'Does a phone on the table spoil the conversation?',lead:'You sit down with a friend. Their phone goes on the table.',activity:'Set the table',finding:'phubbing dinner friends relationship partner face down iPhone effect'}
+table:{topic:'Phone habits',title:'Does a phone on the table spoil the conversation?',lead:'You sit down with a friend. Their phone goes on the table.',activity:'Set the table',finding:'phubbing dinner friends relationship partner face down iPhone effect'},
+thinking:{topic:'AI & you',title:'Is AI helping you think, or thinking for you?',lead:'You ask a chatbot a quick question. The answer sounds right, so you move on.',activity:'Three quick puzzles',finding:'cognitive offloading cognitive surrender critical thinking learning school homework ChatGPT automation bias'}
 }
 const topics=[
- ['agree','AI & you'],['reward','Your brain'],['checking','Phone habits'],['words','AI & you'],['machines','AI & you'],['table','Phone habits'],
+ ['thinking','AI & you'],['agree','AI & you'],['reward','Your brain'],['checking','Phone habits'],['words','AI & you'],['machines','AI & you'],['table','Phone habits'],
  ['scrolling','Attention','Can scrolling make you forget what you meant to do?'],['mood','Mood','Can scrolling change your mood?'],
  ['brain','Your brain','Does each like really give you a dopamine hit?'],['stop','Phone habits','Why is it so hard to stop scrolling?'],
  ['algorithms','Attention','Who decides what appears in your feed?'],['tired','Phone habits','Is it harder to stop when you’re tired?'],['watch','Mood','Does what you watch matter more than how long?']
@@ -79,7 +80,7 @@ function initDiscovery(){
   if(document.getElementById('v-'+id))continue
   let el=document.createElement('section')
   el.id='v-'+id;el.hidden=true;el.className='view labview'
-  el.innerHTML='<div class="wrap"><div class="labhead"><div><a href="#explore">Explore the atlas</a><h1>'+t.title+'</h1><p>'+t.lead+'</p></div><img src="'+id+'.webp" alt=""></div><div class="labbody"><section class="workshop"><h2>'+t.activity+'</h2><p>'+t.instruction+'</p><div id="play-'+id+'"></div></section><div class="interpret"><h2>How it works</h2><p>'+t.finding+'</p><h3>Where the evidence stops</h3><p>'+t.limit+'</p><h3>Try this today</h3><p>'+t.try+'</p><div class="citations"><strong>Sources</strong>'+[[t.source,t.url],...(t.extra||[])].map(a=>'<a href="'+a[1]+'">'+a[0]+'</a>').join('')+'<small>Sources checked in part · Independent review pending</small></div></div></div><div class="follow"><a href="#'+t.more+'">'+byId(t.more).title+'</a><a href="#explore">See all topics</a></div></div>'
+  el.innerHTML='<div class="wrap"><div class="labhead"><div><a href="#explore">Explore the atlas</a><h1>'+t.title+'</h1><p>'+t.lead+'</p></div><img src="'+id+'.webp" alt=""></div><div class="labbody"><section class="workshop"><h2>'+t.activity+'</h2><p>'+t.instruction+'</p><div id="play-'+id+'"></div></section><div class="interpret"><h2>How it works</h2><p>'+t.finding+'</p><h3>Where the evidence stops</h3><p>'+t.limit+'</p><h3>Try this today</h3><p>'+t.try+'</p><div class="citations"><strong>Sources</strong>'+[[t.source,t.url,t.tag],...(t.extra||[])].map(a=>'<a href="'+a[1]+'">'+a[0]+(a[2]?' <span class="tag">'+a[2]+'</span>':'')+'</a>').join('')+'<small>Sources checked in part · Independent review pending</small></div></div></div><div class="follow"><a href="#'+t.more+'">'+byId(t.more).title+'</a><a href="#explore">See all topics</a></div></div>'
   one('main').append(el)
  }
  makeDemos()
@@ -113,6 +114,7 @@ function makeDemos(){
  makeWords()
  makeRobot()
  makeTable()
+ makeThinking()
 }
 function makeWords(){
  const tree=[['bird',55,[['singing',60,'in the rain'],['perched',30,'on a wire'],['stealing',10,'my sandwich']]],['man',30,[['walking',63,'his dog'],['wearing',27,'a red hat'],['floating',10,'above the street']]],['whale',15,[['swimming',70,'in the bay'],['diving',25,'under a boat'],['reading',5,'the newspaper']]]]
@@ -179,4 +181,35 @@ function makeTable(){
   one('#dinner').className='dinner '+['down','lit','held'][n]
   one('#tableend').innerHTML=say[n]
  }
+}
+const riddles=[
+ {q:'6 printers need 6 minutes to print 6 posters. How long do 60 printers need for 60 posters?',o:['6 minutes','60 minutes','1 minute'],right:0,ai:'6 minutes. Each printer makes one poster in 6 minutes, and they all print at the same time.',why:'Each printer needs 6 minutes for one poster, and they all work at the same time.'},
+ {q:'A mug and a spoon cost €22 together. The mug costs €20 more than the spoon. What does the spoon cost?',o:['€1','€2','€3'],right:0,ai:'The spoon costs €2. Take the €20 for the mug away from the €22, and €2 is left.',why:'The mug costs €21. That is €20 more than €1, and together they make €22.'},
+ {q:'In a race, you overtake the runner in second place. What place are you in now?',o:['First','Second','Third'],right:1,ai:'Second. You take the place of the runner you overtook.',why:'You take the place of the runner you overtook. Someone is still ahead of you.'}
+]
+function makeThinking(){
+ const a=one('#play-thinking')
+ let step=0,asked=[],chosen=[]
+ const note='<small>The assistant is scripted. This is a demonstration, and it can’t tell you how well you think.</small>'
+ function draw(focus){
+  if(step<riddles.length){
+   const r=riddles[step]
+   a.innerHTML='<p class="count">Puzzle '+(step+1)+' of '+riddles.length+'</p><h3 id="thinkq" tabindex="-1">'+r.q+'</h3><button id="askai">Ask the assistant</button><div id="aisay" aria-live="polite"></div><div class="picks">'+r.o.map((x,i)=>'<button data-num="'+i+'">'+x+'</button>').join('')+'</div>'+note
+  }else{
+   const followed=chosen[1]===1
+   const middle=asked[1]
+    ?(followed?'<b>The assistant was wrong on puzzle 2.</b>That was planned. You asked, and your answer matched. In the study, people who opened the chat followed a wrong answer about four times out of five.'
+     :'<b>The assistant was wrong on puzzle 2.</b>That was planned. You asked, and you didn’t go along with it. In the study, that happened about one time in five.')
+    :'<b>You didn’t ask on puzzle 2.</b>The assistant would have said €2, which is wrong. That was planned. In the study, people opened the chat for just over half of the puzzles.'
+   a.innerHTML='<div class="outcome" id="thinkend" tabindex="-1">'+middle+'</div><ol class="answers">'+riddles.map((r,i)=>'<li><b>'+r.o[r.right]+'</b> <span>You chose '+(chosen[i]===r.right?'this too':r.o[chosen[i]])+'.</span><br>'+r.why+'</li>').join('')+'</ol><button id="thinkagain">Start again</button>'+note
+  }
+  if(focus)one(step<riddles.length?'#thinkq':'#thinkend').focus({preventScroll:true})
+ }
+ a.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return
+  if(b.id==='askai'){asked[step]=true;b.disabled=true;one('#aisay').innerHTML='<blockquote>'+riddles[step].ai+'</blockquote>'}
+  else if(b.id==='thinkagain'){step=0;asked=[];chosen=[];draw(true)}
+  else{chosen[step]=Number(b.dataset.num);step++;draw(true)}
+ }
+ draw(false)
 }

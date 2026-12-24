@@ -19,7 +19,7 @@ for(let i=0;i<4;i++){
   assert.match(one('#quiz').innerHTML,/https:/)
  }
 }
-for(const [topic,count] of Object.entries({'All':13,'AI & you':3,'Your brain':2,'Phone habits':4,'Attention':2,'Mood':2,'Interactive':6})){
+for(const [topic,count] of Object.entries({'All':14,'AI & you':4,'Your brain':2,'Phone habits':4,'Attention':2,'Mood':2,'Interactive':7})){
  run('showTopic('+JSON.stringify(topic)+')')
  assert.equal(one('#discover').innerHTML.match(/class="printlink"/g).length,count)
 }
@@ -31,6 +31,14 @@ for(const [id,n] of [['agree',3],['checking',4]]){
 one('#play-machines').onclick(pick(undefined,'robotoff'))
 assert.equal(one('#robotpicks').hidden,false)
 for(const [i,words] of [[0,'30 went for the switch'],[1,'13 left it on']]){one('#play-machines').onclick(pick(i));assert(one('#robotend').innerHTML.includes(words))}
+for(const [ask,num,words] of [[true,1,'your answer matched'],[true,0,'didn’t go along'],[false,1,'You didn’t ask']]){
+ const area=one('#play-thinking')
+ area.onclick(pick(0))
+ if(ask){area.onclick(pick(undefined,'askai'));assert(one('#aisay').innerHTML.includes('€2'))}
+ area.onclick(pick(num));area.onclick(pick(1))
+ assert(area.innerHTML.includes(words),words)
+ area.onclick(pick(undefined,'thinkagain'))
+}
 const dinners=new Set()
 for(let i=0;i<3;i++){one('#play-table').onclick(pick(i));dinners.add(one('#tableend').innerHTML)}
 assert.equal(dinners.size,3)
@@ -51,11 +59,11 @@ for(let i=0;i<2;i++)one('#play-words').onclick(pick(undefined,'sample'))
 assert(sentences.has(one('#phrase').textContent))
 const cut=(a,b)=>main.slice(main.indexOf(a),main.indexOf(b,main.indexOf(a)))
 run([cut('const T=','const hl='),cut('const extra=','const menu='),cut('const names=','initDiscovery()'),cut('const next=','search.oninput'),cut('const V=','let fromTile=')].join('\n'))
-for(const [future,term,n] of [[false,'',13],[true,'',18],[false,'zzzzz',0],[true,'robots',1],[false,'autoplay',1],[false,'interactive',6],[false,'Can scrolling make you forget what you meant to do?',1],[false,'notifications',2],[false,'Is it harder to stop when you’re tired?',1],[false,'Who decides what appears in your feed?',1]]){
+for(const [future,term,n] of [[false,'',14],[true,'',17],[false,'zzzzz',0],[true,'robots',1],[false,'autoplay',1],[false,'interactive',7],[false,'Can scrolling make you forget what you meant to do?',1],[false,'notifications',2],[false,'Is it harder to stop when you’re tired?',1],[false,'Who decides what appears in your feed?',1]]){
  one('#searchBox').value=term;run('future='+future+';directory()')
  assert.equal((one('#allq').innerHTML.match(future?/<p>/g:/class="entry"/g)||[]).length,n)
 }
-console.log('PASS 12 quiz answers, 7 filters, 12 scripted choices, 11 slider states, 9 sentence paths, sample/reset, 10 directory cases.')
+console.log('PASS 12 quiz answers, 7 filters, 15 scripted choices, 11 slider states, 9 sentence paths, sample/reset, 10 directory cases.')
 console.log('Exact question, notification and apostrophe matches verified.')
 console.log(run('JSON.stringify({V,topics,upcoming:next.flatMap(t=>t[1]).length})'))
 // Route and menu tests use a small fixture. They check state, not pixels or browser events.
@@ -76,4 +84,4 @@ one('.navtoggle').getAttribute=k=>String(one('.navtoggle')[k])
 run(cut("const menu=","document.addEventListener('keydown'"))
 one('.navtoggle').onclick();assert.equal(one('.navtoggle').textContent,'Close')
 one('.navtoggle').onclick();assert.equal(one('.navtoggle').textContent,'Menu')
-console.log('PASS 18 views, two aliases, unknown route fallback and menu open/close state.')
+console.log('PASS 19 views, two aliases, unknown route fallback and menu open/close state.')
