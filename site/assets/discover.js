@@ -22,7 +22,7 @@ activity:'Catch the moment before the tap',instruction:'Think of the last time y
 finding:'Brief checks can become familiar routines, especially when an app has something new to show. In a one-week trial, people who switched off app notifications said checking felt less automatic. The researchers found no clear difference in phone unlocks or time spent. People who turned alerts off also reported more fear of missing out.',
 limit:'In a separate lottery experiment, people sometimes paid for information beyond its practical value. A lottery is a different situation from a weather check. Neither study can tell you why you opened this app. This exercise cannot measure dopamine.',
 try:'For three ordinary pauses today, leave the first 30 seconds empty. When the urge to check arrives, notice what you expect to find. Then choose whether to check.',
-source:'Oulasvirta et al. (2012) · Habits make smartphone use more pervasive',url:'https://doi.org/10.1007/s00779-011-0412-2',more:'reward',
+source:'Oulasvirta et al. (2012) · Habits make smartphone use more pervasive',url:'https://doi.org/10.1007/s00779-011-0412-2',tag:'Company research',more:'reward',
 extra:[['Kobayashi & Hsu (2019) · Common neural code for reward and information value','https://pmc.ncbi.nlm.nih.gov/articles/PMC6600919/'],['Beyond the Buzz · A one-week trial of disabling notifications','https://doi.org/10.1080/15213269.2024.2334025']]},
 words:{
 topic:'AI & you',title:'How does AI choose its next word?',
